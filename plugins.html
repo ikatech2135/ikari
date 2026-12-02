@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15131b">
+  <title>Plugins | Ikari</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <meta name="description" content="Catálogo de plugins Paper y soluciones de compatibilidad, anticheat y generación de mundo.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ikari.github.io/plugins.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Plugins para Minecraft Paper | Ikari">
+  <meta property="og:description" content="Busca plugins por función y revisa enlaces oficiales de descarga.">
+  <meta property="og:image" content="https://ikari.github.io/assets/og-cover.svg">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">MINECRAFT RESOURCE HUB</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegacion principal"><a href="index.html">Inicio</a><a href="tutorial.html">Tutorial</a><a href="servidores.html">Servidores</a><a href="plugins.html" aria-current="page">Plugins</a><a href="mods.html">Mods</a><a href="nexo.html">Nexo local</a></nav>
+    <nav class="language-switch" aria-label="Idioma"><a href="plugins.html" lang="es" aria-current="page">ES</a><a href="en/plugins.html" lang="en">EN</a><a href="pt/plugins.html" lang="pt">PT</a></nav>
+  </div></header>
+  <main class="page-wrap" id="main">
+    <div class="eyebrow">Modulo 02 / Plugins</div>
+    <h1>Complementos para servidores Paper.</h1>
+    <p class="lead">Filtra por funcion, revisa la version y abre la descarga del publicador. La compatibilidad cambia entre Minecraft, Paper y cada build del plugin.</p>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Filtrar por tipo">
+        <button class="tab" type="button" data-filter="all" aria-selected="true">Todos</button>
+        <button class="tab" type="button" data-filter="compatibility" aria-selected="false">Compatibilidad</button>
+        <button class="tab" type="button" data-filter="bedrock-bridge" aria-selected="false">Bedrock</button>
+        <button class="tab" type="button" data-filter="anticheat" aria-selected="false">Anticheat</button>
+        <button class="tab" type="button" data-filter="world-generation" aria-selected="false">Mundo</button>
+        <button class="tab" type="button" data-filter="skins" aria-selected="false">Skins</button>
+        <button class="tab" type="button" data-filter="profiling" aria-selected="false">Rendimiento</button>
+      </div>
+      <input class="search" id="catalog-search" type="search" placeholder="Buscar plugin" aria-label="Buscar plugin">
+    </div>
+    <div class="list" id="plugin-catalog" aria-live="polite"><div class="empty-state">Cargando plugins...</div></div>
+    <section class="section">
+      <div class="notice"><strong>Regla de instalacion:</strong> el JAR de plugin va en <code>plugins/</code> de Bukkit/Paper. No coloques mods Fabric/Forge ahi. Deten el servidor y haz copia antes de actualizar versiones.</div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a href="index.html">← Volver a Ikari</a><span>Los enlaces conducen a los publicadores de cada proyecto.</span></div></footer>
+  <script src="assets/site.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => loadCatalog("data/plugins.json", "plugin-catalog", {
+      search: document.getElementById("catalog-search"),
+      tabs: [...document.querySelectorAll("[data-filter]")]
+    }));
+  </script>
+  <noscript><div class="notice">Activa JavaScript para consultar el catálogo de plugins.</div></noscript>
+</body>
+</html>

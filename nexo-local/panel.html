@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17141d">
+  <title>Nexo | Panel local</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f8;
+      --surface: #ffffff;
+      --ink: #19161f;
+      --muted: #77717f;
+      --line: #e1dee7;
+      --green: #7654d8;
+      --green-bright: #ed64a7;
+      --green-wash: #f7e9f0;
+      --blue: #7654d8;
+      --blue-wash: #eee9fc;
+      --orange: #e94791;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background-color: var(--paper);
+      background-image: linear-gradient(rgba(35, 83, 59, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(35, 83, 59, .035) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font: 14px/1.45 var(--sans);
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding: 25px 16px 18px;
+      background: #17141d;
+      color: #f5f7f4;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green-bright);
+      color: #24152d;
+      font: 800 17px/1 var(--mono);
+    }
+    .brand-name { font-size: 15px; font-weight: 750; letter-spacing: 0; }
+    .brand-caption { margin-top: 2px; color: #a7b3ac; font: 10px var(--mono); }
+    .server-switcher { padding: 12px; border: 1px solid #3b3544; border-radius: 7px; background: #211d28; }
+    .eyebrow { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .sidebar .eyebrow { color: #b6aebe; }
+    .server-name { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; font-weight: 650; }
+    .server-name span:last-child { color: #a7b3ac; }
+    .nav-label { padding: 0 10px; color: #b6aebe; font: 10px var(--mono); text-transform: uppercase; }
+    .nav { display: grid; gap: 4px; margin-top: -22px; }
+    .nav button {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 11px;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px;
+      background: transparent;
+      color: #bdc8c0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .nav button:hover { background: #2b2532; color: white; }
+    .nav button[aria-current="page"] { background: #33283f; color: #f27eb4; }
+    .nav-icon { width: 18px; color: inherit; text-align: center; font: 13px var(--mono); }
+    .sidebar-note { margin-top: auto; border-top: 1px solid #3b3544; padding: 15px 8px 0; color: #beb8c5; font-size: 11px; }
+    .sidebar-note strong { display: block; margin-bottom: 4px; color: #f5f7f4; font-weight: 600; }
+
+    main { min-width: 0; }
+    .topbar {
+      display: flex;
+      min-height: 66px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px clamp(18px, 4vw, 48px);
+      background: rgba(255,255,255,.82);
+    }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .connection { display: inline-flex; align-items: center; gap: 7px; margin-right: 7px; color: #68746d; font-size: 11px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    .button {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 0 12px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .button:hover { border-color: #a998d9; background: #fbf9ff; }
+    .button.primary { border-color: var(--green); background: var(--green); color: white; }
+    .button.primary:hover { background: #6241c3; }
+    .button .icon { font: 14px var(--mono); }
+    .content { width: min(100%, 1120px); margin: 0 auto; padding: 34px clamp(18px, 4vw, 48px) 56px; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 25px; }
+    h1 { margin: 4px 0 0; font-size: clamp(24px, 4vw, 31px); line-height: 1.15; font-weight: 720; }
+    .heading-note { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .file-indicator { display: flex; align-items: center; gap: 8px; color: var(--muted); font: 11px var(--mono); }
+    .file-indicator::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+
+    .overview { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, .75fr); gap: 14px; margin-bottom: 22px; }
+    .status-panel, .info-panel { border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+    .status-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 112px; padding: 20px; }
+    .status-title { display: flex; align-items: center; gap: 11px; }
+    .status-icon { display: grid; width: 40px; aspect-ratio: 1; place-items: center; border-radius: 7px; background: #f8e6ef; color: #a72b69; font: 18px var(--mono); }
+    .status-title strong { display: block; font-size: 14px; }
+    .status-title span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .status-tag { border: 1px solid #e8c9dd; border-radius: 4px; padding: 5px 8px; color: #884072; background: #fff7fb; font: 10px var(--mono); text-transform: uppercase; }
+    .info-panel { display: flex; align-items: center; justify-content: space-between; padding: 18px; }
+    .info-panel strong { display: block; margin-top: 5px; font: 13px var(--mono); }
+    .info-mark { color: var(--blue); font: 22px var(--mono); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 11px; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .section-hint { color: var(--muted); font-size: 11px; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border: 1px solid var(--line); border-radius: 7px; padding: 2px 20px; background: var(--surface); }
+    .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .9fr); align-items: center; gap: 12px; min-height: 66px; border-bottom: 1px solid #eeeaf1; }
+    .field:nth-last-child(-n+2) { border-bottom: 0; }
+    .field-label { font-size: 12px; font-weight: 620; }
+    .field-help { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      min-width: 0;
+      height: 35px;
+      border: 1px solid #ddd8e3;
+      border-radius: 4px;
+      padding: 0 9px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(118,84,216,.14); }
+    .toggle-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+    .toggle-wrap input { width: 34px; height: 19px; margin: 0; accent-color: var(--green); cursor: pointer; }
+    .toggle-state { min-width: 24px; color: var(--muted); font: 10px var(--mono); }
+    .locked-value { display: flex; align-items: center; justify-content: space-between; border: 1px solid #ddd8e3; border-radius: 4px; padding: 8px 9px; color: #55418b; background: #f3effc; font: 11px var(--mono); }
+    .locked-value span:last-child { color: var(--green); }
+    .locked-value[data-online="false"] { border-color: #efb4d0; color: #8f285d; background: #fff0f7; }
+    .locked-value[data-online="false"] span:last-child { color: #c62f7b; }
+    .bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .save-note { color: var(--muted); font-size: 11px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 3; max-width: min(390px, calc(100vw - 40px)); transform: translateY(10px); border-radius: 5px; padding: 11px 15px; background: #17141d; color: white; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .plugins-view { display: none; }
+    .plugin-list { display: grid; gap: 8px; }
+    .plugin-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; border: 1px solid var(--line); border-radius: 6px; padding: 13px 15px; background: var(--surface); }
+    .plugin-row strong { display: block; font-size: 12px; }
+    .plugin-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .plugin-version { color: #684bbd; font: 10px var(--mono); }
+    .footnote { margin-top: 17px; color: var(--muted); font-size: 10px; }
+    .console-view { display: none; }
+    .console-shell { overflow: hidden; border: 1px solid #332d3d; border-radius: 6px; background: #111015; color: #e6e1eb; }
+    .console-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #332d3d; padding: 11px 13px; }
+    .console-state { display: flex; align-items: center; gap: 8px; color: #c4bdcc; font: 11px var(--mono); }
+    .console-state .dot { background: #e94791; }
+    .console-state[data-running="true"] .dot { background: #9a7af0; }
+    .console-actions { display: flex; gap: 7px; }
+    .console-actions .button { min-height: 31px; border-color: #4a4155; background: #211d28; color: #eeeaf3; }
+    .console-output { min-height: 270px; max-height: 440px; overflow: auto; padding: 15px; color: #d0c9d8; font: 12px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .console-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; border-top: 1px solid #332d3d; padding: 11px; }
+    .console-input-row input { height: 38px; border: 1px solid #4a4155; border-radius: 4px; padding: 0 11px; outline: none; background: #201c26; color: #eeeaf3; font: 12px var(--mono); }
+    .console-input-row input:focus { border-color: #a286f2; }
+    .console-hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .console-hints code { border: 1px solid var(--line); border-radius: 3px; padding: 4px 7px; background: white; color: #3d5144; font: 10px var(--mono); }
+    #file-input { display: none; }
+
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 68px minmax(0, 1fr); }
+      .sidebar { align-items: center; padding: 17px 8px; }
+      .brand { padding: 0; }
+      .brand-copy, .server-switcher, .nav-label, .nav-text, .sidebar-note { display: none; }
+      .nav { width: 100%; margin-top: 0; }
+      .nav button { justify-content: center; padding: 12px 4px; }
+      .nav-icon { width: auto; font-size: 16px; }
+      .overview { grid-template-columns: 1fr; }
+      .info-panel { min-height: 74px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { align-items: flex-start; }
+      .crumb { padding-top: 10px; }
+      .connection { display: none; }
+      .button { min-height: 34px; padding: 0 9px; font-size: 11px; }
+      .content { padding-top: 24px; }
+      .page-heading { align-items: flex-start; flex-direction: column; }
+      .settings-grid { grid-template-columns: 1fr; padding: 2px 14px; }
+      .field { min-height: 64px; grid-template-columns: minmax(0, 1fr) minmax(120px, .85fr); }
+      .field:nth-last-child(-n+2) { border-bottom: 1px solid #eeeaf1; }
+      .field:last-child { border-bottom: 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .bottom-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegacion principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div class="brand-copy"><div class="brand-name">Nexo Control</div><div class="brand-caption">PAPER / LOCAL</div></div>
+      </div>
+      <div class="server-switcher">
+        <div class="eyebrow">Instancia</div>
+        <div class="server-name"><span>supervivencia</span><span aria-hidden="true">⌄</span></div>
+      </div>
+      <div class="nav-label">Gestion</div>
+      <nav class="nav">
+        <button type="button" data-view="settings" aria-current="page" title="Configuracion"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-text">Configuracion</span></button>
+        <button type="button" data-view="plugins" title="Plugins"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-text">Plugins</span></button>
+        <button type="button" data-view="console" title="Consola Paper"><span class="nav-icon" aria-hidden="true">&gt;_</span><span class="nav-text">Consola</span></button>
+      </nav>
+      <div class="sidebar-note"><strong>Panel local</strong>Configuracion y consola de Paper.</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="crumb">Servidores <span aria-hidden="true">/</span> <strong id="breadcrumb">Configuracion</strong></div>
+        <div class="top-actions">
+          <div class="connection"><span class="dot"></span><span id="process-connection">Panel local conectado</span></div>
+          <button class="button" id="import-button" type="button"><span class="icon" aria-hidden="true">↑</span>Importar</button>
+          <button class="button" id="save-button" type="button" title="Guardar en server.properties"><span class="icon" aria-hidden="true">▣</span>Guardar</button>
+          <button class="button primary" id="export-button" type="button"><span class="icon" aria-hidden="true">↓</span>Exportar</button>
+          <input id="file-input" type="file" accept=".properties,text/plain">
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="settings-view">
+          <div class="page-heading">
+            <div><div class="eyebrow">Servidor local / Paper 26.3</div><h1>Configuracion</h1><p class="heading-note">Ajustes principales de la instancia de Minecraft.</p></div>
+            <div class="file-indicator" id="file-status">server.properties listo</div>
+          </div>
+
+          <div class="overview">
+            <div class="status-panel">
+              <div class="status-title"><div class="status-icon" aria-hidden="true">■</div><div><strong id="server-status-title">Servidor detenido</strong><span id="server-status-note">Panel local de Paper, solo en este equipo.</span></div></div>
+              <div class="console-actions"><button class="button" id="start-button" type="button" title="Iniciar Paper">Iniciar</button><button class="button" id="stop-button" type="button" title="Detener Paper">Detener</button><button class="button" id="force-stop-button" type="button" title="Forzar cierre de Paper">Forzar cierre</button></div>
+            </div>
+              <div class="info-panel"><div><div class="eyebrow">Autenticacion Java</div><strong id="auth-mode-value">online-mode = true</strong><span id="auth-mode-warning" class="field-help">Verificacion oficial de cuentas activa.</span></div><div class="info-mark" id="auth-mode-icon" aria-hidden="true">✓</div></div>
+          </div>
+
+          <div class="section-head"><h2>General</h2><span class="section-hint">Los cambios se aplican al exportar y reiniciar Paper.</span></div>
+          <form id="settings-form">
+            <div class="settings-grid">
+              <label class="field"><span><span class="field-label">Nombre del servidor</span><span class="field-help">Texto visible en la lista multijugador</span></span><input id="motd" name="motd" type="text" maxlength="59" value="Servidor Paper de Minecraft" required></label>
+              <label class="field"><span><span class="field-label">Jugadores maximos</span><span class="field-help">Limite de conexiones simultaneas</span></span><input id="max-players" name="max-players" type="number" min="1" max="1000" value="20" required></label>
+              <label class="field"><span><span class="field-label">Puerto Java</span><span class="field-help">TCP, por defecto 25565</span></span><input id="server-port" name="server-port" type="number" min="1" max="65535" value="25565" required></label>
+              <label class="field"><span><span class="field-label">Modo de juego</span><span class="field-help">Modo predeterminado para jugadores</span></span><select id="gamemode" name="gamemode"><option value="survival">Supervivencia</option><option value="creative">Creativo</option><option value="adventure">Aventura</option><option value="spectator">Espectador</option></select></label>
+              <label class="field"><span><span class="field-label">Dificultad</span><span class="field-help">Nivel de desafio del mundo</span></span><select id="difficulty" name="difficulty"><option value="peaceful">Pacifica</option><option value="easy">Facil</option><option value="normal" selected>Normal</option><option value="hard">Dificil</option></select></label>
+              <label class="field"><span><span class="field-label">Distancia de vista</span><span class="field-help">Chunks enviados al cliente (2-32)</span></span><input id="view-distance" name="view-distance" type="number" min="2" max="32" value="8" required></label>
+              <label class="field"><span><span class="field-label">Distancia de simulacion</span><span class="field-help">Chunks con entidades y ticks activos</span></span><input id="simulation-distance" name="simulation-distance" type="number" min="2" max="32" value="6" required></label>
+              <label class="field"><span><span class="field-label">PvP</span><span class="field-help">Permitir combate entre jugadores</span></span><span class="toggle-wrap"><input id="pvp" name="pvp" type="checkbox" checked><span class="toggle-state">ON</span></span></label>
+              <label class="field"><span><span class="field-label">Lista blanca</span><span class="field-help">Solo entran jugadores autorizados</span></span><span class="toggle-wrap"><input id="white-list" name="white-list" type="checkbox"><span class="toggle-state">OFF</span></span></label>
+              <div class="field"><span><span class="field-label">Verificacion de cuentas</span><span class="field-help">Estado real; el panel solo permite guardarlo como true</span></span><div class="locked-value" id="auth-mode-lock"><span>online-mode</span><span id="auth-mode-lock-value">true</span></div></div>
+            </div>
+            <div class="bottom-row"><span class="save-note">Guarda y reinicia Paper para aplicar cambios. Guardar o iniciar fuerza online-mode=true.</span><button class="button" type="reset" id="reset-button">Restaurar valores iniciales</button></div>
+          </form>
+          <p class="footnote">Para Bedrock, Geyser usa UDP 19132 por defecto. Abre ese puerto en el firewall y en el router si el servidor sera publico.</p>
+        </section>
+
+        <section class="plugins-view" id="plugins-view">
+          <div class="page-heading"><div><div class="eyebrow">Servidor local / Paper 26.3</div><h1>Plugins</h1><p class="heading-note">JAR presentes en plugins/ y componentes incluidos en Paper.</p></div></div>
+          <div class="plugin-list" id="plugin-list" aria-live="polite"><div class="plugin-row"><strong>Consultando plugins...</strong></div></div>
+          <p class="footnote">Paper incluye spark y Chunky prepara terreno. SkinsRestorer funciona con online-mode activo. No se usa un plugin /register.</p>
+        </section>
+
+        <section class="console-view" id="console-view">
+          <div class="page-heading"><div><div class="eyebrow">Servidor local / Paper 26.3</div><h1>Consola</h1><p class="heading-note">Salida y comandos de Paper en este equipo.</p></div></div>
+          <div class="console-shell">
+            <div class="console-toolbar"><div class="console-state" id="console-state"><span class="dot"></span><span id="console-state-label">Panel desconectado</span></div><div class="console-actions"><button class="button" id="clear-console" type="button" title="Limpiar vista">Limpiar</button></div></div>
+            <div class="console-output" id="console-output" role="log" aria-live="polite">Conecta con el panel local para ver el registro de Paper.\nNo se ejecutan comandos de Linux desde esta vista.</div>
+            <form class="console-input-row" id="console-form"><input id="console-command" type="text" autocomplete="off" maxlength="160" placeholder="list, tps, save-all..." aria-label="Comando de Paper"><button class="button primary" type="submit">Enviar</button></form>
+          </div>
+          <div class="console-hints" aria-label="Comandos disponibles"><code>list</code><code>tps</code><code>save-all</code><code>say mensaje</code><code>time set day</code><code>weather clear</code><code>difficulty normal</code><code>whitelist list</code><code>chunky start</code></div>
+          <p class="footnote">Acceso limitado a comandos de Paper de esta lista. Inicio, parada y guardado se controlan desde el panel local, no se abre una shell del sistema.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const defaults = {
+      motd: "Servidor Paper de Minecraft",
+      "max-players": "20",
+      "server-port": "25565",
+      gamemode: "survival",
+      difficulty: "normal",
+      "view-distance": "8",
+      "simulation-distance": "6",
+      pvp: "true",
+      "white-list": "false",
+      "online-mode": "true"
+    };
+    const settingKeys = Object.keys(defaults);
+    let propertiesText = "";
+    let toastTimer;
+    let logCursor = -1;
+    let fetchingLogs = false;
+    const localPanel = [
+      "http://127.0.0.1:8765",
+      "http://localhost:8765",
+      "http://[::1]:8765"
+    ].includes(location.origin);
+
+    const field = (key) => document.getElementById(key);
+    const readSettings = () => ({
+      motd: field("motd").value,
+      "max-players": field("max-players").value,
+      "server-port": field("server-port").value,
+      gamemode: field("gamemode").value,
+      difficulty: field("difficulty").value,
+      "view-distance": field("view-distance").value,
+      "simulation-distance": field("simulation-distance").value,
+      pvp: String(field("pvp").checked),
+      "white-list": String(field("white-list").checked),
+      "online-mode": "true"
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function setSettings(values) {
+      for (const key of settingKeys) {
+        if (key === "online-mode") continue;
+        const control = field(key);
+        if (key === "pvp" || key === "white-list") control.checked = values[key] === "true";
+        else if (values[key] !== undefined) control.value = values[key];
+      }
+      updateToggleLabels();
+      setAuthMode(values["online-mode"] !== false && values["online-mode"] !== "false");
+    }
+
+    function setAuthMode(isOnline) {
+      const state = String(isOnline);
+      document.getElementById("auth-mode-value").textContent = `online-mode = ${state}`;
+      document.getElementById("auth-mode-lock-value").textContent = state;
+      document.getElementById("auth-mode-lock").dataset.online = state;
+      document.getElementById("auth-mode-icon").textContent = isOnline ? "✓" : "!";
+      document.getElementById("auth-mode-warning").textContent = isOnline
+        ? "Verificacion oficial de cuentas activa."
+        : "Modo offline: los nombres pueden suplantarse; no publiques este servidor.";
+    }
+
+    function updateToggleLabels() {
+      for (const id of ["pvp", "white-list"]) {
+        const control = field(id);
+        control.nextElementSibling.textContent = control.checked ? "ON" : "OFF";
+      }
+    }
+
+    function parseProperties(text) {
+      const values = { ...defaults };
+      for (const line of text.split(/\r?\n/)) {
+        const match = line.match(/^\s*([^#!=\s][^=]*?)\s*=\s*(.*)$/);
+        if (match && Object.hasOwn(values, match[1].trim())) values[match[1].trim()] = match[2];
+      }
+      return values;
+    }
+
+    function buildProperties() {
+      const values = readSettings();
+      const found = new Set();
+      const lines = [];
+      for (const line of (propertiesText || "").split(/\r?\n/)) {
+        const match = line.match(/^\s*([^#!=\s][^=]*?)\s*=\s*(.*)$/);
+        if (!match) {
+          lines.push(line);
+          continue;
+        }
+        const key = match[1].trim();
+        if (!Object.hasOwn(values, key)) {
+          lines.push(line);
+          continue;
+        }
+        if (found.has(key)) continue;
+        found.add(key);
+        lines.push(`${key}=${key === "online-mode" ? "true" : values[key]}`);
+      }
+      for (const key of settingKeys) {
+        if (!found.has(key)) lines.push(`${key}=${values[key]}`);
+      }
+      return lines.join("\n").replace(/^\n+|\n+$/g, "") + "\n";
+    }
+
+    function exportProperties() {
+      if (!document.getElementById("settings-form").reportValidity()) return;
+      const output = buildProperties();
+      const url = URL.createObjectURL(new Blob([output], { type: "text/plain;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "server.properties";
+      link.click();
+      URL.revokeObjectURL(url);
+      propertiesText = output;
+      document.getElementById("file-status").textContent = "server.properties exportado";
+      showToast("Archivo server.properties descargado.");
+    }
+
+    async function requestApi(path, body) {
+      const response = await fetch(path, body === undefined ? { cache: "no-store" } : {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "La solicitud no se pudo completar.");
+      return result;
+    }
+
+    function setServerStatus(running) {
+      document.getElementById("server-status-title").textContent = running ? "Servidor iniciado" : "Servidor detenido";
+      document.getElementById("server-status-note").textContent = running ? "Paper esta ejecutandose en este equipo." : "Panel local de Paper, solo en este equipo.";
+      document.getElementById("console-state").dataset.running = String(running);
+      document.getElementById("console-state-label").textContent = running ? "Paper en ejecucion" : "Paper detenido";
+      document.getElementById("process-connection").textContent = running ? "Paper en ejecucion" : "Paper detenido";
+    }
+
+    async function saveToServer() {
+      if (!localPanel) {
+        exportProperties();
+        return;
+      }
+      try {
+        await requestApi("/api/config", { values: readSettings() });
+        const config = await requestApi("/api/config");
+        propertiesText = config.text;
+        setSettings(config.values);
+        document.getElementById("file-status").textContent = "server.properties guardado";
+        showToast("Configuracion guardada en el servidor local.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    async function updateConsole() {
+      if (!localPanel || fetchingLogs) return;
+      fetchingLogs = true;
+      try {
+        const data = await requestApi(`/api/logs?after=${logCursor}`);
+        const output = document.getElementById("console-output");
+        if (logCursor === -1 && data.lines.length) output.textContent = "";
+        for (const line of data.lines) output.textContent += `${line.text}\n`;
+        logCursor = data.cursor - 1;
+        output.scrollTop = output.scrollHeight;
+        setServerStatus(data.running);
+      } catch {
+        document.getElementById("console-state-label").textContent = "Panel desconectado";
+      } finally {
+        fetchingLogs = false;
+      }
+    }
+
+    async function serverAction(action) {
+      if (!localPanel) {
+        showToast("Abre el panel con ./panel.sh para iniciar Paper desde aqui.");
+        return;
+      }
+      try {
+        const result = await requestApi(`/api/${action}`, {});
+        showToast(result.message);
+        const config = await requestApi("/api/config");
+        propertiesText = config.text;
+        setSettings(config.values);
+        updateConsole();
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    async function connectLocalPanel() {
+      if (!localPanel) return;
+      try {
+        const config = await requestApi("/api/config");
+        propertiesText = config.text;
+        setSettings(config.values);
+        document.getElementById("file-status").textContent = "server.properties conectado";
+        const status = await requestApi("/api/status");
+        setServerStatus(status.running);
+        updateConsole();
+        loadPluginInventory();
+        window.setInterval(updateConsole, 1600);
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    async function loadPluginInventory() {
+      const list = document.getElementById("plugin-list");
+      if (!localPanel) {
+        list.textContent = "Abre el panel local para enumerar los JAR instalados.";
+        return;
+      }
+      try {
+        const { plugins } = await requestApi("/api/plugins");
+        list.replaceChildren();
+        for (const plugin of plugins) {
+          const row = document.createElement("div");
+          row.className = "plugin-row";
+          const detail = document.createElement("div");
+          const name = document.createElement("strong");
+          const description = document.createElement("small");
+          const version = document.createElement("span");
+          name.textContent = plugin.name;
+          description.textContent = `${plugin.description} · ${plugin.file}`;
+          version.className = "plugin-version";
+          version.textContent = plugin.version;
+          detail.append(name, description);
+          row.append(detail, version);
+          list.append(row);
+        }
+        if (!plugins.length) list.textContent = "No hay archivos JAR en plugins/.";
+      } catch (error) {
+        list.textContent = error.message;
+      }
+    }
+
+    document.getElementById("import-button").addEventListener("click", () => field("file-input").click());
+    field("file-input").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      propertiesText = await file.text();
+      setSettings(parseProperties(propertiesText));
+      document.getElementById("file-status").textContent = file.name + " cargado";
+      showToast("Configuracion importada. Exporta para guardar los cambios.");
+      event.target.value = "";
+    });
+    document.getElementById("export-button").addEventListener("click", exportProperties);
+    document.getElementById("save-button").addEventListener("click", saveToServer);
+    document.getElementById("start-button").addEventListener("click", () => serverAction("start"));
+    document.getElementById("stop-button").addEventListener("click", () => serverAction("stop"));
+    document.getElementById("force-stop-button").addEventListener("click", () => {
+      if (window.confirm("¿Forzar el cierre de Paper? Podría perder cambios no guardados.")) {
+        serverAction("force-stop");
+      }
+    });
+    document.getElementById("clear-console").addEventListener("click", () => {
+      document.getElementById("console-output").textContent = "";
+    });
+    document.getElementById("console-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const command = field("console-command").value.trim();
+      if (!command) return;
+      try {
+        const result = await requestApi("/api/command", { command });
+        if (!result.ok) throw new Error(result.message);
+        field("console-command").value = "";
+        updateConsole();
+      } catch (error) {
+        showToast(error.message);
+      }
+    });
+    document.getElementById("settings-form").addEventListener("reset", () => {
+      window.setTimeout(() => { setSettings({ ...defaults }); showToast("Valores iniciales restaurados."); }, 0);
+    });
+    for (const id of ["pvp", "white-list"]) field(id).addEventListener("change", updateToggleLabels);
+
+    for (const button of document.querySelectorAll("[data-view]")) {
+      button.addEventListener("click", () => {
+        const view = button.dataset.view;
+        for (const id of ["settings", "plugins", "console"]) {
+          document.getElementById(`${id}-view`).style.display = id === view ? "block" : "none";
+        }
+        document.getElementById("breadcrumb").textContent = view === "settings" ? "Configuracion" : view === "plugins" ? "Plugins" : "Consola";
+        for (const item of document.querySelectorAll("[data-view]")) {
+          if (item === button) item.setAttribute("aria-current", "page");
+          else item.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    propertiesText = Object.entries(defaults).map(([key, value]) => `${key}=${value}`).join("\n");
+    setSettings({ ...defaults });
+    connectLocalPanel();
+  </script>
+</body>
+</html>

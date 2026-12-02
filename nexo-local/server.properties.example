@@ -1,0 +1,12 @@
+motd=Ikari Paper Server
+max-players=20
+server-port=25565
+gamemode=survival
+difficulty=normal
+view-distance=6
+simulation-distance=4
+pvp=true
+white-list=false
+online-mode=true
+enable-rcon=false
+enable-query=false

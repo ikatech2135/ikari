@@ -1,0 +1,7 @@
+[
+  {"label":"2 GB","xms":"512 MB","xmx":"2 GB","default":false,"note":"Minimal local testing. Allow at least 4 GB of physical RAM for the operating system and Java.","files":[{"platform":"linux","path":"../scripts/start-2gb.sh"},{"platform":"windows","path":"../scripts/start-2gb.bat"}]},
+  {"label":"4 GB","xms":"1 GB","xmx":"4 GB","default":true,"note":"Small server or testing. Allow at least 6 GB of total physical RAM for the operating system and Java.","files":[{"platform":"linux","path":"../scripts/start-4gb.sh"},{"platform":"windows","path":"../scripts/start-4gb.bat"}]},
+  {"label":"6 GB","xms":"2 GB","xmx":"6 GB","default":false,"note":"Small community with plugins or a moderate modpack. Allow around 8 GB of total physical RAM.","files":[{"platform":"linux","path":"../scripts/start-6gb.sh"},{"platform":"windows","path":"../scripts/start-6gb.bat"}]},
+  {"label":"8 GB","xms":"2 GB","xmx":"8 GB","default":false,"note":"Medium community with several plugins. Allow around 10 GB of total physical RAM.","files":[{"platform":"linux","path":"../scripts/start-8gb.sh"},{"platform":"windows","path":"../scripts/start-8gb.bat"}]},
+  {"label":"16 GB","xms":"4 GB","xmx":"16 GB","default":false,"note":"Large modpacks or high load. Needs around 20 GB or more of physical RAM; a larger heap does not guarantee better performance.","files":[{"platform":"linux","path":"../scripts/start-16gb.sh"},{"platform":"windows","path":"../scripts/start-16gb.bat"}]}
+]

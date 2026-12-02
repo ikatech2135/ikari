@@ -1,0 +1,11 @@
+[
+  {"name":"Sodium","type":"fabric","description":"Renderização e desempenho gráfico; principalmente no cliente.","url":"https://modrinth.com/mod/sodium"},
+  {"name":"Lithium","type":"fabric","description":"Otimizações da lógica do jogo; confira se a build funciona no cliente, servidor ou em ambos.","url":"https://modrinth.com/mod/lithium"},
+  {"name":"FerriteCore","type":"fabric","description":"Reduz o uso de memória; confira a compatibilidade do loader e da versão na página do projeto.","url":"https://modrinth.com/mod/ferrite-core"},
+  {"name":"Embeddium","type":"forge","description":"Otimização de renderização para instalações Forge compatíveis; geralmente no cliente.","url":"https://modrinth.com/mod/embeddium"},
+  {"name":"ModernFix","type":"forge","description":"Otimizações e correções; confirme loader, versão e suporte a cliente/servidor.","url":"https://modrinth.com/mod/modernfix"},
+  {"name":"FerriteCore","type":"forge","description":"Reduz o uso de memória; instale o arquivo específico do Forge.","url":"https://modrinth.com/mod/ferrite-core"},
+  {"name":"Embeddium","type":"neoforge","description":"Otimização de renderização para instalações NeoForge compatíveis; geralmente no cliente.","url":"https://modrinth.com/mod/embeddium"},
+  {"name":"ModernFix","type":"neoforge","description":"Otimizações e correções; confirme loader, versão e suporte a cliente/servidor.","url":"https://modrinth.com/mod/modernfix"},
+  {"name":"FerriteCore","type":"neoforge","description":"Reduz o uso de memória; instale o arquivo específico do NeoForge.","url":"https://modrinth.com/mod/ferrite-core"}
+]

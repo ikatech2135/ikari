@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15131b">
+  <title>Mods y loaders | Ikari</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <meta name="description" content="Guía y catálogo de mods por loader: Fabric, Forge y NeoForge.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ikari.github.io/mods.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Mods y loaders Minecraft | Ikari">
+  <meta property="og:description" content="Comprueba compatibilidad de mods antes de instalarlos en cliente o servidor.">
+  <meta property="og:image" content="https://ikari.github.io/assets/og-cover.svg">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">MINECRAFT RESOURCE HUB</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegacion principal"><a href="index.html">Inicio</a><a href="tutorial.html">Tutorial</a><a href="servidores.html">Servidores</a><a href="plugins.html">Plugins</a><a href="mods.html" aria-current="page">Mods</a><a href="nexo.html">Nexo local</a></nav>
+    <nav class="language-switch" aria-label="Idioma"><a href="mods.html" lang="es" aria-current="page">ES</a><a href="en/mods.html" lang="en">EN</a><a href="pt/mods.html" lang="pt">PT</a></nav>
+  </div></header>
+  <main class="page-wrap" id="main">
+    <div class="eyebrow">Modulo 03 / Mods</div>
+    <h1>Mods, loaders y compatibilidad.</h1>
+    <p class="lead">Un mod depende de la version de Minecraft y del loader. Empieza por elegir la instancia correcta antes de descargar archivos.</p>
+    <div class="module-grid" style="margin-top:23px">
+      <article class="module-card"><span class="module-icon">F</span><strong>Fabric</strong><span>Loader ligero; los mods deben indicar la misma version de Minecraft y Fabric Loader.</span></article>
+      <article class="module-card"><span class="module-icon">F</span><strong>Forge</strong><span>Usa los instaladores y argumentos que genere el proyecto para esa version concreta.</span></article>
+      <article class="module-card"><span class="module-icon">N</span><strong>NeoForge</strong><span>Loader separado de Forge; comprueba el soporte publicado por cada mod.</span></article>
+      <article class="module-card"><span class="module-icon">P</span><strong>Paper plugins</strong><span>Paper usa plugins Bukkit/Paper; no es una carpeta para mods Fabric o Forge.</span></article>
+    </div>
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">Catalogo de ejemplo</div><h2>Compatibilidad primero</h2></div><p>El catalogo empieza vacio; se ampliara con versiones verificadas.</p></div>
+      <div class="tabs" role="tablist" aria-label="Filtrar por loader" style="margin-bottom:12px">
+        <button class="tab" type="button" data-filter="all" aria-selected="true">Todos</button>
+        <button class="tab" type="button" data-filter="fabric" aria-selected="false">Fabric</button>
+        <button class="tab" type="button" data-filter="forge" aria-selected="false">Forge</button>
+        <button class="tab" type="button" data-filter="neoforge" aria-selected="false">NeoForge</button>
+      </div>
+      <input class="search" id="mod-search" type="search" placeholder="Buscar mod" aria-label="Buscar mod">
+      <div class="list" id="mod-catalog" aria-live="polite"><div class="empty-state">Cargando catalogo...</div></div>
+      <noscript><div class="notice">Activa JavaScript para consultar el catálogo de mods.</div></noscript>
+    </section>
+    <section class="section">
+      <div class="notice"><strong>No mezcles loaders:</strong> los mods requieren Fabric/Forge/NeoForge en cliente y servidor segun su ficha. Un plugin de Paper y un mod no son el mismo tipo de archivo.</div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a href="index.html">← Volver a Ikari</a><span>Comprueba dependencias y lado cliente/servidor antes de instalar.</span></div></footer>
+  <script src="assets/site.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const container = document.getElementById("mod-catalog");
+      try {
+        const response = await fetch("data/mods-catalog.json");
+        if (!response.ok) throw new Error("catalog request failed");
+        const mods = await response.json();
+        if (mods.length) {
+          let activeType = "all";
+          const search = document.getElementById("mod-search");
+          const render = () => renderList(container, activeType === "all" ? mods : mods.filter((mod) => mod.type === activeType), search.value);
+          render();
+          search.addEventListener("input", render);
+          for (const tab of document.querySelectorAll("[data-filter]")) tab.addEventListener("click", () => {
+            activeType = tab.dataset.filter;
+            for (const other of document.querySelectorAll("[data-filter]")) other.setAttribute("aria-selected", String(other === tab));
+            render();
+          });
+        }
+        else container.textContent = "Todavia no hay fichas publicadas. El catalogo se organiza por loader y version de Minecraft.";
+      } catch {
+        container.textContent = "No se pudo cargar el catalogo de mods.";
+      }
+    });
+  </script>
+</body>
+</html>

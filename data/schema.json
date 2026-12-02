@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catálogos de Ikari",
+  "plugins": {
+    "required": ["name", "version", "type", "description"],
+    "urlOrPage": "Incluye url o page; url puede ser JAR directo o página del proyecto.",
+    "recommended": ["file", "requires", "sha256", "page"],
+    "types": ["compatibility", "world-generation", "bedrock-bridge", "anticheat", "profiling", "skins"]
+  },
+  "mods": {
+    "required": ["name", "type", "description", "url"],
+    "types": ["fabric", "forge", "neoforge"]
+  },
+  "memoryProfiles": {
+    "required": ["label", "xms", "xmx", "note", "files"],
+    "default": "Exactamente un perfil debe tener default=true.",
+    "files": ["platform linux|windows", "path"]
+  }
+}

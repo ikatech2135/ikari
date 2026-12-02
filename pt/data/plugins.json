@@ -1,0 +1,11 @@
+[
+  {"name":"ViaVersion","version":"5.12.3","type":"compatibility","description":"Permite a conexão de clientes Java compatíveis com diferentes versões de protocolo.","url":"https://cdn.modrinth.com/data/P1OZGk5p/versions/MBRBVfoZ/ViaVersion-5.12.3.jar"},
+  {"name":"ViaBackwards","version":"5.12.3","type":"compatibility","description":"Adiciona compatibilidade com clientes Java que usam protocolos mais antigos.","url":"https://cdn.modrinth.com/data/NpvuJQoq/versions/Z5xofDU6/ViaBackwards-5.12.3.jar"},
+  {"name":"ViaRewind","version":"4.2.0","type":"compatibility","description":"Compatibilidade adicional com clientes Java antigos.","url":"https://cdn.modrinth.com/data/TbHIxhx5/versions/EPLCoxMK/ViaRewind-4.2.0.jar"},
+  {"name":"Chunky","version":"1.5.66","type":"world-generation","description":"Gera chunks antecipadamente para reduzir travamentos ao explorar terrenos novos.","url":"https://cdn.modrinth.com/data/fALzjamp/versions/RBuKjN4k/Chunky-Paper-1.5.66.jar"},
+  {"name":"Geyser-Spigot","version":"2.12.1","type":"bedrock-bridge","description":"Permite que jogadores Bedrock entrem em um servidor Java.","url":"https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1317/downloads/spigot"},
+  {"name":"Floodgate","version":"2.2.5","type":"bedrock-bridge","description":"Integra identidades Bedrock pelo Geyser e mantém a autenticação Java online.","url":"https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot"},
+  {"name":"GrimAC","version":"2.3.75","type":"anticheat","description":"Anticheat de servidor. Revise alertas e falsos positivos antes de tomar medidas.","url":"https://cdn.modrinth.com/data/LJNGWSvH/versions/ffdTOsfX/grimac-bukkit-2.3.75-f319e16.jar"},
+  {"name":"SkinsRestorer","version":"15.12.6","type":"skins","description":"Comandos de skin para servidores autenticados, incluindo /skin.","url":"https://cdn.modrinth.com/data/TsLS8Py5/versions/ziIzW16f/SkinsRestorer.jar"},
+  {"name":"spark","version":"Paper bundled","type":"profiling","description":"Perfilador incluído no Paper; não é necessário baixar outro JAR.","bundled":true}
+]

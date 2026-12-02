@@ -1,0 +1,8 @@
+@echo off
+setlocal
+cd /d "%~dp0.."
+if not exist plugins mkdir plugins
+
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $ErrorActionPreference='Stop'; $items=@(@{n='ViaVersion-5.12.3.jar';u='https://cdn.modrinth.com/data/P1OZGk5p/versions/MBRBVfoZ/ViaVersion-5.12.3.jar'},@{n='ViaBackwards-5.12.3.jar';u='https://cdn.modrinth.com/data/NpvuJQoq/versions/Z5xofDU6/ViaBackwards-5.12.3.jar'},@{n='ViaRewind-4.2.0.jar';u='https://cdn.modrinth.com/data/TbHIxhx5/versions/EPLCoxMK/ViaRewind-4.2.0.jar'},@{n='Chunky-Paper-1.5.66.jar';u='https://cdn.modrinth.com/data/fALzjamp/versions/RBuKjN4k/Chunky-Paper-1.5.66.jar'},@{n='Geyser-Spigot.jar';u='https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1317/downloads/spigot'},@{n='floodgate-spigot.jar';u='https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot'},@{n='GrimAC-2.3.75.jar';u='https://cdn.modrinth.com/data/LJNGWSvH/versions/ffdTOsfX/grimac-bukkit-2.3.75-f319e16.jar'},@{n='SkinsRestorer-15.12.6.jar';u='https://cdn.modrinth.com/data/TsLS8Py5/versions/ziIzW16f/SkinsRestorer.jar'}); foreach($item in $items){$target=Join-Path 'plugins' $item.n; $partial=$target+'.part'; Remove-Item $partial -Force -ErrorAction SilentlyContinue; Write-Host ('Downloading '+$item.n); Invoke-WebRequest -Uri $item.u -OutFile $partial -TimeoutSec 300; $bytes=[System.IO.File]::ReadAllBytes($partial); if($bytes.Length -lt 4 -or $bytes[0] -ne 80 -or $bytes[1] -ne 75){Remove-Item $partial -Force -ErrorAction SilentlyContinue; throw ('Descarga invalida o truncada: '+$item.n)} Move-Item -Force $partial $target}"
+set "RESULT=%ERRORLEVEL%"
+endlocal & exit /b %RESULT%

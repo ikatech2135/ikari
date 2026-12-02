@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15131b">
+  <title>Servidores | Ikari</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <meta name="description" content="Perfiles de memoria, scripts de arranque y requisitos para servidores Minecraft Java y Paper.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ikari.github.io/servidores.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Servidores Minecraft | Ikari">
+  <meta property="og:description" content="Perfiles de RAM y scripts para arrancar servidores Java y Paper.">
+  <meta property="og:image" content="https://ikari.github.io/assets/og-cover.svg">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">MINECRAFT RESOURCE HUB</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegacion principal"><a href="index.html">Inicio</a><a href="tutorial.html">Tutorial</a><a href="servidores.html" aria-current="page">Servidores</a><a href="plugins.html">Plugins</a><a href="mods.html">Mods</a><a href="nexo.html">Nexo local</a></nav>
+    <nav class="language-switch" aria-label="Idioma"><a href="servidores.html" lang="es" aria-current="page">ES</a><a href="en/servidores.html" lang="en">EN</a><a href="pt/servidores.html" lang="pt">PT</a></nav>
+  </div></header>
+  <main class="page-wrap" id="main">
+    <div class="eyebrow">Modulo 01 / Servidores</div>
+    <h1>Arranque por plataforma y memoria.</h1>
+    <p class="lead">Elige el perfil de memoria segun la RAM disponible y descarga el script de tu sistema. Los scripts de esta pagina son plantillas para servidores que arrancan desde un JAR.</p>
+
+    <section class="section" aria-labelledby="ram-heading">
+      <div class="section-head"><div><div class="eyebrow">Perfiles de memoria</div><h2 id="ram-heading">Elige tu limite JVM</h2></div><p>La RAM que reserva Java no debe ocupar toda la memoria fisica.</p></div>
+      <div class="profile-grid" id="memory-profiles"></div>
+      <div class="notice" style="margin-top:13px"><strong>Memoria del equipo:</strong> reserva espacio para Linux/Windows y otros procesos. El perfil de 16 GB necesita alrededor de 20 GB de RAM fisica libre; no lo uses en un equipo de 16 GB totales.</div>
+    </section>
+
+    <section class="section" id="versiones">
+      <div class="section-head"><div><div class="eyebrow">Version y loader</div><h2>El JAR cambia segun lo que instalas</h2></div></div>
+      <div class="steps">
+        <div class="step"><p><strong>Paper:</strong> descarga el build de la version Minecraft elegida desde PaperMC. Puedes renombrar el archivo a <code>paper.jar</code> o definir <code>SERVER_JAR=nombre-real.jar</code>.</p></div>
+        <div class="step"><p><strong>Fabric:</strong> el instalador puede generar un launcher como <code>fabric-server-launch.jar</code>. Usa ese nombre en <code>SERVER_JAR</code> y confirma los archivos del instalador.</p></div>
+        <div class="step"><p><strong>Forge / NeoForge:</strong> muchas versiones generan <code>run.sh</code> o <code>run.bat</code> y argumentos propios. Usa esos launchers y ajusta memoria en <code>user_jvm_args.txt</code>; no asumas que existe un JAR unico.</p></div>
+        <div class="step"><p><strong>Cambio de version:</strong> vuelve a revisar el nombre del archivo, Java requerido y argumentos. No sustituyas un JAR de otra version sin respaldo del mundo.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">Vista previa</div><h2>Script seleccionado</h2></div><p>El script comprueba EULA y existencia del JAR antes de arrancar.</p></div>
+      <div class="code-box"><div class="code-head"><span data-script-source="scripts/start-4gb.sh" aria-live="polite">scripts/start-4gb.sh</span><a href="scripts/start-4gb.sh" download id="script-download">Descargar ↘</a></div><pre><code id="script-content">Cargando script...</code></pre></div>
+      <div class="tabs" role="tablist" aria-label="Memoria para vista previa" style="margin-top:10px">
+        <button class="tab" type="button" data-preview="2gb" aria-selected="false">2 GB</button>
+        <button class="tab" type="button" data-preview="4gb" aria-selected="true">4 GB</button>
+        <button class="tab" type="button" data-preview="6gb" aria-selected="false">6 GB</button>
+        <button class="tab" type="button" data-preview="8gb" aria-selected="false">8 GB</button>
+        <button class="tab" type="button" data-preview="16gb" aria-selected="false">16 GB</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">Autenticacion</div><h2>Valores seguros para publicar</h2></div></div>
+      <div class="notice"><strong>Usa online-mode=true en servidores publicos.</strong> Offline/cracked desactiva la verificacion de identidad. Las plantillas de inicio no modifican <code>server.properties</code> ni aceptan EULA por ti.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">Requisitos Java</div><h2>Versión de Java según Minecraft</h2></div></div>
+      <div class="notice"><strong>1.17:</strong> Java 16 · <strong>1.18–1.20.4:</strong> Java 17 · <strong>1.20.5+:</strong> Java 21. Comprueba también el requisito del loader.</div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a href="index.html">← Volver a Ikari</a><span>Comprueba siempre la documentacion del loader y version elegidos.</span></div></footer>
+  <script src="assets/site.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const source = document.querySelector("[data-script-source]");
+      const link = document.getElementById("script-download");
+      for (const button of document.querySelectorAll("[data-preview]")) button.addEventListener("click", async () => {
+        const profile = button.dataset.preview;
+        const scriptPath = `scripts/start-${profile}.sh`;
+        source.dataset.scriptSource = scriptPath;
+        source.textContent = scriptPath;
+        link.href = scriptPath;
+        const output = document.getElementById("script-content");
+        try {
+          const response = await fetch(scriptPath);
+          if (!response.ok) throw new Error("script request failed");
+          output.textContent = await response.text();
+        } catch {
+          output.textContent = "No se pudo cargar el script.";
+        }
+        for (const tab of document.querySelectorAll("[data-preview]")) tab.setAttribute("aria-selected", String(tab === button));
+      });
+    });
+  </script>
+</body>
+</html>
