@@ -141,7 +141,7 @@ async function loadMemoryProfiles() {
         link.download = "";
         link.textContent = file.platform === "windows"
           ? "Windows .bat"
-          : localizedText("Linux .sh", "Linux .sh", "Linux .sh");
+          : localizedText("Linux / macOS .sh", "Linux / macOS .sh", "Linux / macOS .sh");
         actions.append(link);
       }
       card.append(label, title, heap, note, actions);
@@ -156,13 +156,40 @@ async function loadScripts() {
   const source = document.querySelector("[data-script-source]");
   const output = document.getElementById("script-content");
   if (!source || !output) return;
-  try {
-    const response = await fetch(source.dataset.scriptSource);
-    if (!response.ok) throw new Error("script request failed");
-    output.textContent = await response.text();
-  } catch {
-    output.textContent = localizedText("No se pudo cargar el script.", "Could not load the script.", "Não foi possível carregar o script.");
-  }
+  const link = document.getElementById("script-download");
+  const root = source.dataset.scriptRoot || "scripts";
+  let profile = "4gb";
+  let extension = "sh";
+  const updatePreview = async () => {
+    const path = `${root}/start-${profile}.${extension}`;
+    source.dataset.scriptSource = path;
+    source.textContent = path;
+    if (link) link.href = path;
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("script request failed");
+      output.textContent = await response.text();
+    } catch {
+      output.textContent = localizedText("No se pudo cargar el script.", "Could not load the script.", "Não foi possível carregar o script.");
+    }
+  };
+  for (const button of document.querySelectorAll("[data-preview]")) button.addEventListener("click", async () => {
+    profile = button.dataset.preview;
+    for (const tab of document.querySelectorAll("[data-preview]")) {
+      tab.setAttribute("aria-selected", String(tab === button));
+      tab.setAttribute("aria-pressed", String(tab === button));
+    }
+    await updatePreview();
+  });
+  for (const button of document.querySelectorAll("[data-platform]")) button.addEventListener("click", async () => {
+    extension = button.dataset.platform;
+    for (const tab of document.querySelectorAll("[data-platform]")) {
+      tab.setAttribute("aria-selected", String(tab === button));
+      tab.setAttribute("aria-pressed", String(tab === button));
+    }
+    await updatePreview();
+  });
+  await updatePreview();
 }
 
 setupMenu();

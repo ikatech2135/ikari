@@ -39,7 +39,7 @@
     <section class="section" id="versiones">
       <div class="section-head"><div><div class="eyebrow">Version y loader</div><h2>El JAR cambia segun lo que instalas</h2></div></div>
       <div class="steps">
-        <div class="step"><p><strong>Paper:</strong> descarga el build de la version Minecraft elegida desde PaperMC. Puedes renombrar el archivo a <code>paper.jar</code> o definir <code>SERVER_JAR=nombre-real.jar</code>.</p></div>
+        <div class="step"><p><strong>Paper:</strong> descarga el build oficial de la version Minecraft elegida y coloca el JAR en la carpeta del servidor. Renombralo a <code>paper.jar</code> o define <code>SERVER_JAR=nombre-real.jar</code>. El JAR y <code>eula.txt</code> deben estar junto al panel o al script de arranque.</p></div>
         <div class="step"><p><strong>Fabric:</strong> el instalador puede generar un launcher como <code>fabric-server-launch.jar</code>. Usa ese nombre en <code>SERVER_JAR</code> y confirma los archivos del instalador.</p></div>
         <div class="step"><p><strong>Forge / NeoForge:</strong> muchas versiones generan <code>run.sh</code> o <code>run.bat</code> y argumentos propios. Usa esos launchers y ajusta memoria en <code>user_jvm_args.txt</code>; no asumas que existe un JAR unico.</p></div>
         <div class="step"><p><strong>Cambio de version:</strong> vuelve a revisar el nombre del archivo, Java requerido y argumentos. No sustituyas un JAR de otra version sin respaldo del mundo.</p></div>
@@ -47,9 +47,13 @@
     </section>
 
     <section class="section">
-      <div class="section-head"><div><div class="eyebrow">Vista previa</div><h2>Script seleccionado</h2></div><p>El script comprueba EULA y existencia del JAR antes de arrancar.</p></div>
-      <div class="code-box"><div class="code-head"><span data-script-source="scripts/start-4gb.sh" aria-live="polite">scripts/start-4gb.sh</span><a href="scripts/start-4gb.sh" download id="script-download">Descargar ↘</a></div><pre><code id="script-content">Cargando script...</code></pre></div>
-      <div class="tabs" role="tablist" aria-label="Memoria para vista previa" style="margin-top:10px">
+      <div class="section-head"><div><div class="eyebrow">Vista previa</div><h2>Script seleccionado</h2></div><p>Elige tu sistema y memoria. El script comprueba EULA, JAR y Java antes de arrancar.</p></div>
+        <div class="code-box"><div class="code-head"><span data-script-source="scripts/start-4gb.sh" data-script-root="scripts" aria-live="polite">scripts/start-4gb.sh</span><a href="scripts/start-4gb.sh" download id="script-download">Descargar ↘</a></div><pre><code id="script-content">Cargando script...</code></pre></div>
+        <div class="tabs" role="tablist" aria-label="Sistema operativo" style="margin-top:10px">
+          <button class="tab" type="button" data-platform="sh" aria-pressed="true">Linux / macOS (.sh)</button>
+          <button class="tab" type="button" data-platform="bat" aria-pressed="false">Windows (.bat)</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Memoria para vista previa" style="margin-top:6px">
         <button class="tab" type="button" data-preview="2gb" aria-selected="false">2 GB</button>
         <button class="tab" type="button" data-preview="4gb" aria-selected="true">4 GB</button>
         <button class="tab" type="button" data-preview="6gb" aria-selected="false">6 GB</button>
@@ -61,36 +65,18 @@
     <section class="section">
       <div class="section-head"><div><div class="eyebrow">Autenticacion</div><h2>Valores seguros para publicar</h2></div></div>
       <div class="notice"><strong>Usa online-mode=true en servidores publicos.</strong> Offline/cracked desactiva la verificacion de identidad. Las plantillas de inicio no modifican <code>server.properties</code> ni aceptan EULA por ti.</div>
+      <div class="notice" style="margin-top:10px"><strong>Antes de iniciar:</strong> ejecuta el JAR una vez para que Paper cree <code>eula.txt</code>. Lee <a href="https://aka.ms/MinecraftEULA" target="_blank" rel="noopener noreferrer">la EULA</a> y, solo si estas de acuerdo, deja en ese archivo esta linea exacta:</div>
+      <pre><code>eula=true</code></pre>
     </section>
 
     <section class="section">
       <div class="section-head"><div><div class="eyebrow">Requisitos Java</div><h2>Versión de Java según Minecraft</h2></div></div>
-      <div class="notice"><strong>1.17:</strong> Java 16 · <strong>1.18–1.20.4:</strong> Java 17 · <strong>1.20.5+:</strong> Java 21. Comprueba también el requisito del loader.</div>
+      <div class="notice"><strong>1.17:</strong> Java 16 · <strong>1.18–1.20.4:</strong> Java 17 · <strong>1.20.5–1.21.x:</strong> Java 21. Para versiones posteriores, confirma el requisito publicado por Minecraft y el loader; ejecuta <code>java -version</code> para comprobar Java instalado.</div>
     </section>
   </main>
   <footer class="site-footer"><div class="footer-inner"><a href="index.html">← Volver a Ikari</a><span>Comprueba siempre la documentacion del loader y version elegidos.</span></div></footer>
   <script src="assets/site.js" defer></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const source = document.querySelector("[data-script-source]");
-      const link = document.getElementById("script-download");
-      for (const button of document.querySelectorAll("[data-preview]")) button.addEventListener("click", async () => {
-        const profile = button.dataset.preview;
-        const scriptPath = `scripts/start-${profile}.sh`;
-        source.dataset.scriptSource = scriptPath;
-        source.textContent = scriptPath;
-        link.href = scriptPath;
-        const output = document.getElementById("script-content");
-        try {
-          const response = await fetch(scriptPath);
-          if (!response.ok) throw new Error("script request failed");
-          output.textContent = await response.text();
-        } catch {
-          output.textContent = "No se pudo cargar el script.";
-        }
-        for (const tab of document.querySelectorAll("[data-preview]")) tab.setAttribute("aria-selected", String(tab === button));
-      });
-    });
   </script>
 </body>
 </html>

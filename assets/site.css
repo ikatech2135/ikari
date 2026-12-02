@@ -117,6 +117,7 @@ pre { overflow: auto; margin: 0; padding: 15px; font: 11px/1.7 var(--mono); }
 @media (max-width: 900px) { .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .list-row { grid-template-columns: minmax(0,1fr) 100px auto; } .list-row .list-type { display: none; } }
 @media (max-width: 650px) {
   .header-inner { flex-wrap: wrap; padding: 10px 18px; }
+  .folder-map .section-head { flex-direction: column; align-items: flex-start; gap: 5px; }
   .language-switch { margin-left: auto; }
   .menu-toggle { display: inline-flex; }
   .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 7px 0 3px; }

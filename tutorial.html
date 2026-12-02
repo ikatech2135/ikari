@@ -28,17 +28,34 @@
   <main class="page-wrap" id="main">
     <div class="eyebrow">Modulo 00 / Guia para video</div>
     <h1>Del sitio al primer arranque.</h1>
-    <p class="lead">Guion practico para mostrar el proceso desde Pages sin publicar mundos ni datos privados.</p>
+    <p class="lead">Guía paso a paso para localizar cada archivo, preparar Java y arrancar Paper en Windows, Linux o macOS.</p>
+    <section class="section folder-map" aria-labelledby="mapa-archivos">
+      <div class="section-head"><div><div class="eyebrow">Mapa de archivos</div><h2 id="mapa-archivos">Dónde va cada cosa</h2></div><p>Ejemplo con Paper. Si el JAR tiene otro nombre, conserva ese nombre y configúralo en el script.</p></div>
+      <div class="code-box"><div class="code-head"><span>Carpeta del servidor</span><span>Ejemplo: servidor/</span></div><pre><code>servidor/
+  |-- paper.jar
+  |-- eula.txt
+  |-- server.properties
+  |-- plugins/
+  |-- world/
+`-- scripts/
+    |-- start-4gb.sh
+    `-- start-4gb.bat</code></pre></div>
+      <p class="lead"><code>paper.jar</code> es el servidor descargado; <code>eula.txt</code> se edita junto a él. Paper genera <code>server.properties</code>, <code>plugins/</code> y <code>world/</code> después de aceptar la EULA e iniciar correctamente.</p>
+      <p class="lead">Descarga el perfil y el archivo de tu sistema en <a href="servidores.html">Servidores</a>. También puedes colocar el script junto al JAR; si lo dejas en <code>scripts/</code>, el JAR y <code>eula.txt</code> van en la carpeta padre.</p>
+    </section>
     <section class="section">
       <div class="steps">
-        <div class="step"><p><strong>1. Elegir software.</strong> Decide Paper para plugins o Fabric/Forge/NeoForge para mods. La version del loader debe coincidir con la version de Minecraft elegida.</p></div>
-        <div class="step"><p><strong>2. Descargar el servidor.</strong> Usa el enlace oficial de la version seleccionada. El archivo puede llamarse distinto segun loader/build; guarda el nombre o configura <code>SERVER_JAR</code>.</p></div>
-        <div class="step"><p><strong>3. Elegir memoria.</strong> Descarga el perfil 4, 6 o 16 GB en <a href="servidores.html">Servidores</a>. La RAM total del equipo debe superar el heap asignado.</p></div>
-        <div class="step"><p><strong>4. Aceptar la EULA.</strong> Ejecuta una vez, lee la EULA oficial y cambia <code>eula=false</code> a <code>eula=true</code> solo si estas de acuerdo.</p></div>
-        <div class="step"><p><strong>5. Añadir complementos.</strong> Paper usa plugins en <code>plugins/</code>; los modpacks necesitan su loader y mods en el lugar indicado por su instalador.</p></div>
-        <div class="step"><p><strong>6. Probar localmente.</strong> Arranca, revisa consola, limita puertos y genera una copia antes de abrir acceso externo.</p></div>
+        <div class="step"><p><strong>1. Elige software y versión.</strong> Paper sirve para plugins; Fabric, Forge y NeoForge se instalan para mods. Descarga el servidor desde su publicador oficial y no confundas la página de descarga con el archivo JAR.</p></div>
+        <div class="step"><p><strong>2. Prepara Java.</strong> Instala la versión que requiere tu versión de Minecraft y el loader. Comprueba en una terminal o Símbolo del sistema con <code>java -version</code>; si no se reconoce, Java no está disponible en <code>PATH</code>.</p></div>
+        <div class="step"><p><strong>3. Coloca el JAR.</strong> Guarda el JAR en <code>servidor/</code>. Puedes renombrarlo a <code>paper.jar</code> o indicar su nombre exacto con <code>SERVER_JAR</code>. Los lanzadores Forge/NeoForge generados por su instalador deben usarse en lugar de estos scripts genéricos.</p></div>
+        <div class="step"><p><strong>4. Elige memoria y sistema.</strong> En <a href="servidores.html">Servidores</a>, descarga 2, 4, 6, 8 o 16 GB y el archivo correspondiente: <code>.bat</code> para Windows; <code>.sh</code> para Linux y macOS. Deja RAM física libre para el sistema.</p></div>
+        <div class="step"><p><strong>5. Genera los archivos iniciales.</strong> Abre una terminal en <code>servidor/</code> y ejecuta <code>java -jar paper.jar --nogui</code>. Paper se detendrá y creará <code>eula.txt</code> y, al completar el inicio, <code>server.properties</code> y el mundo.</p></div>
+        <div class="step"><p><strong>6. Revisa y acepta la EULA.</strong> Lee <a href="https://aka.ms/MinecraftEULA" target="_blank" rel="noopener noreferrer">la EULA oficial</a>. Solo si estás de acuerdo, edita <code>servidor/eula.txt</code> y cambia la línea a <code>eula=true</code>.</p></div>
+        <div class="step"><p><strong>7. Añade complementos en su carpeta.</strong> Los plugins Paper van en <code>servidor/plugins/</code>. Los mods van en la carpeta indicada por el loader; no instales mods de cliente en el servidor.</p></div>
+        <div class="step"><p><strong>8. Arranca y comprueba.</strong> Desde <code>servidor/</code>, ejecuta <code>scripts\start-4gb.bat</code> en Windows o <code>bash scripts/start-4gb.sh</code> en Linux/macOS. Sustituye <code>4gb</code> por el perfil descargado. Si falta Java o el JAR, revisa el mensaje, la versión requerida y el nombre del archivo. Prueba localmente y haz una copia antes de abrir el acceso externo.</p></div>
       </div>
     </section>
+    <section class="section"><div class="notice"><strong>Sistemas:</strong> usa <code>.bat</code> en Windows 10/11 y <code>.sh</code> con Bash en Linux o macOS. Ambos requieren Java compatible disponible en <code>PATH</code>. La versión exacta de Java depende del lanzamiento de Minecraft y del loader; confirma sus requisitos oficiales.</div></section>
     <section class="section">
       <div class="notice"><strong>Para grabar:</strong> usa una carpeta de demostracion limpia. No muestres IP publica, nombres/UUID de jugadores, tokens, mundos reales ni contrasenas de RCON.</div>
     </section>
