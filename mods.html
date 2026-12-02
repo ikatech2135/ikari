@@ -37,11 +37,11 @@
     </div>
     <section class="section">
       <div class="section-head"><div><div class="eyebrow">Catalogo de ejemplo</div><h2>Compatibilidad primero</h2></div><p>El catalogo empieza vacio; se ampliara con versiones verificadas.</p></div>
-      <div class="tabs" role="tablist" aria-label="Filtrar por loader" style="margin-bottom:12px">
-        <button class="tab" type="button" data-filter="all" aria-selected="true">Todos</button>
-        <button class="tab" type="button" data-filter="fabric" aria-selected="false">Fabric</button>
-        <button class="tab" type="button" data-filter="forge" aria-selected="false">Forge</button>
-        <button class="tab" type="button" data-filter="neoforge" aria-selected="false">NeoForge</button>
+      <div class="tabs" role="group" aria-label="Filtrar por loader" style="margin-bottom:12px">
+        <button class="tab" type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="tab" type="button" data-filter="fabric" aria-pressed="false">Fabric</button>
+        <button class="tab" type="button" data-filter="forge" aria-pressed="false">Forge</button>
+        <button class="tab" type="button" data-filter="neoforge" aria-pressed="false">NeoForge</button>
       </div>
       <input class="search" id="mod-search" type="search" placeholder="Buscar mod" aria-label="Buscar mod">
       <div class="list" id="mod-catalog" aria-live="polite"><div class="empty-state">Cargando catalogo...</div></div>
@@ -68,7 +68,7 @@
           search.addEventListener("input", render);
           for (const tab of document.querySelectorAll("[data-filter]")) tab.addEventListener("click", () => {
             activeType = tab.dataset.filter;
-            for (const other of document.querySelectorAll("[data-filter]")) other.setAttribute("aria-selected", String(other === tab));
+            for (const other of document.querySelectorAll("[data-filter]")) other.setAttribute("aria-pressed", String(other === tab));
             render();
           });
         }

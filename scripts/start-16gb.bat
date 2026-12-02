@@ -30,6 +30,7 @@ if errorlevel 1 (
   echo No se encontro Java en PATH. Instala la version requerida por Minecraft y el loader.
   exit /b 127
 )
+echo Iniciando %SERVER_JAR% con heap maximo 16G
 java -Xms4G -Xmx16G -jar "%SERVER_JAR%" --nogui
 set "RESULT=%ERRORLEVEL%"
 endlocal & exit /b %RESULT%

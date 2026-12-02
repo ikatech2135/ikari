@@ -28,4 +28,5 @@ if ! command -v java >/dev/null 2>&1; then
   exit 127
 fi
 
+printf 'Iniciando %s con heap maximo %s\n' "$SERVER_JAR" "16G"
 exec java -Xms4G -Xmx16G -jar "$SERVER_JAR" --nogui

@@ -25,4 +25,5 @@ if ! command -v java >/dev/null 2>&1; then
   printf '%s\n' 'No se encontro Java en PATH. Instala la version requerida por Minecraft y el loader, y vuelve a intentarlo.' >&2
   exit 127
 fi
+printf 'Iniciando %s con heap maximo %s\n' "$SERVER_JAR" "2G"
 exec java -Xms512M -Xmx2G -jar "$SERVER_JAR" --nogui

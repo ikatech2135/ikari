@@ -30,14 +30,14 @@
     <h1>Complementos para servidores Paper.</h1>
     <p class="lead">Filtra por funcion, revisa la version y abre la descarga del publicador. La compatibilidad cambia entre Minecraft, Paper y cada build del plugin.</p>
     <div class="toolbar">
-      <div class="tabs" role="tablist" aria-label="Filtrar por tipo">
-        <button class="tab" type="button" data-filter="all" aria-selected="true">Todos</button>
-        <button class="tab" type="button" data-filter="compatibility" aria-selected="false">Compatibilidad</button>
-        <button class="tab" type="button" data-filter="bedrock-bridge" aria-selected="false">Bedrock</button>
-        <button class="tab" type="button" data-filter="anticheat" aria-selected="false">Anticheat</button>
-        <button class="tab" type="button" data-filter="world-generation" aria-selected="false">Mundo</button>
-        <button class="tab" type="button" data-filter="skins" aria-selected="false">Skins</button>
-        <button class="tab" type="button" data-filter="profiling" aria-selected="false">Rendimiento</button>
+      <div class="tabs" role="group" aria-label="Filtrar por tipo">
+        <button class="tab" type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="tab" type="button" data-filter="compatibility" aria-pressed="false">Compatibilidad</button>
+        <button class="tab" type="button" data-filter="bedrock-bridge" aria-pressed="false">Bedrock</button>
+        <button class="tab" type="button" data-filter="anticheat" aria-pressed="false">Anticheat</button>
+        <button class="tab" type="button" data-filter="world-generation" aria-pressed="false">Mundo</button>
+        <button class="tab" type="button" data-filter="skins" aria-pressed="false">Skins</button>
+        <button class="tab" type="button" data-filter="profiling" aria-pressed="false">Rendimiento</button>
       </div>
       <input class="search" id="catalog-search" type="search" placeholder="Buscar plugin" aria-label="Buscar plugin">
     </div>

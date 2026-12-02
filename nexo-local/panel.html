@@ -188,8 +188,15 @@
     .console-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; border-top: 1px solid #332d3d; padding: 11px; }
     .console-input-row input { height: 38px; border: 1px solid #4a4155; border-radius: 4px; padding: 0 11px; outline: none; background: #201c26; color: #eeeaf3; font: 12px var(--mono); }
     .console-input-row input:focus { border-color: #a286f2; }
-    .console-hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
-    .console-hints code { border: 1px solid var(--line); border-radius: 3px; padding: 4px 7px; background: white; color: #3d5144; font: 10px var(--mono); }
+    .command-library { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 14px; background: var(--surface); }
+    .command-library h2 { margin-bottom: 4px; }
+    .command-library > p { margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+    .command-group + .command-group { margin-top: 12px; }
+    .command-group h3 { margin: 0 0 6px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .console-hints { display: flex; flex-wrap: wrap; gap: 6px; }
+    .command-template { min-height: 34px; border: 1px solid #e1dee7; border-radius: 4px; padding: 5px 8px; background: #f8f7fa; color: #4c3a7a; font: 10px var(--mono); cursor: pointer; }
+    .command-template:hover { border-color: var(--blue); background: var(--blue-wash); }
+    .command-template:focus-visible { outline: 3px solid #f098be; outline-offset: 2px; }
     #file-input { display: none; }
 
     @media (max-width: 820px) {
@@ -204,10 +211,17 @@
       .info-panel { min-height: 74px; }
     }
     @media (max-width: 560px) {
+      .app { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { position: sticky; top: 0; z-index: 4; display: block; padding: 7px 10px; border-bottom: 1px solid #3b3544; }
+      .sidebar > .brand, .server-switcher, .nav-label, .sidebar-note { display: none; }
+      .nav { display: flex; gap: 4px; margin: 0; }
+      .nav button { flex: 1; min-height: 48px; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 2px; }
+      .nav .nav-text { display: block; text-align: center; font-size: 10px; }
+      .nav-icon { font-size: 15px; }
       .topbar { align-items: flex-start; }
       .crumb { padding-top: 10px; }
       .connection { display: none; }
-      .button { min-height: 34px; padding: 0 9px; font-size: 11px; }
+      .button { min-height: 40px; padding: 0 9px; font-size: 11px; }
       .content { padding-top: 24px; }
       .page-heading { align-items: flex-start; flex-direction: column; }
       .settings-grid { grid-template-columns: 1fr; padding: 2px 14px; }
@@ -278,15 +292,24 @@
               <label class="field"><span><span class="field-label">Distancia de simulacion</span><span class="field-help">Chunks con entidades y ticks activos</span></span><input id="simulation-distance" name="simulation-distance" type="number" min="2" max="32" value="6" required></label>
               <label class="field"><span><span class="field-label">PvP</span><span class="field-help">Permitir combate entre jugadores</span></span><span class="toggle-wrap"><input id="pvp" name="pvp" type="checkbox" checked><span class="toggle-state">ON</span></span></label>
               <label class="field"><span><span class="field-label">Lista blanca</span><span class="field-help">Solo entran jugadores autorizados</span></span><span class="toggle-wrap"><input id="white-list" name="white-list" type="checkbox"><span class="toggle-state">OFF</span></span></label>
-              <div class="field"><span><span class="field-label">Verificacion de cuentas</span><span class="field-help">Estado real; el panel solo permite guardarlo como true</span></span><div class="locked-value" id="auth-mode-lock"><span>online-mode</span><span id="auth-mode-lock-value">true</span></div></div>
+              <label class="field"><span><span class="field-label">Permitir vuelo</span><span class="field-help">Evita expulsiones al usar ciertos plugins de vuelo</span></span><span class="toggle-wrap"><input id="allow-flight" name="allow-flight" type="checkbox"><span class="toggle-state">false</span></span></label>
+              <label class="field"><span><span class="field-label">Permitir Nether</span><span class="field-help">Activa el acceso a la dimension Nether</span></span><span class="toggle-wrap"><input id="allow-nether" name="allow-nether" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+              <label class="field"><span><span class="field-label">Bloques de comandos</span><span class="field-help">Activalos solo si confias en quienes pueden usarlos</span></span><span class="toggle-wrap"><input id="enable-command-block" name="enable-command-block" type="checkbox"><span class="toggle-state">false</span></span></label>
+              <label class="field"><span><span class="field-label">Generar animales</span><span class="field-help">Permite aparecer animales</span></span><span class="toggle-wrap"><input id="spawn-animals" name="spawn-animals" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+              <label class="field"><span><span class="field-label">Generar monstruos</span><span class="field-help">Permite aparecer monstruos</span></span><span class="toggle-wrap"><input id="spawn-monsters" name="spawn-monsters" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+              <label class="field"><span><span class="field-label">Generar aldeanos</span><span class="field-help">Permite aparecer NPC y aldeanos</span></span><span class="toggle-wrap"><input id="spawn-npcs" name="spawn-npcs" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+              <label class="field"><span><span class="field-label">Modo extremo</span><span class="field-help">Activa hardcore; requiere reiniciar</span></span><span class="toggle-wrap"><input id="hardcore" name="hardcore" type="checkbox"><span class="toggle-state">false</span></span></label>
+              <label class="field"><span><span class="field-label">Forzar modo de juego</span><span class="field-help">Aplica el modo predeterminado al entrar</span></span><span class="toggle-wrap"><input id="force-gamemode" name="force-gamemode" type="checkbox"><span class="toggle-state">false</span></span></label>
+              <label class="field"><span><span class="field-label">Forzar lista blanca</span><span class="field-help">Expulsa a jugadores que no esten autorizados</span></span><span class="toggle-wrap"><input id="enforce-whitelist" name="enforce-whitelist" type="checkbox"><span class="toggle-state">false</span></span></label>
+              <label class="field"><span><span class="field-label">Verificacion de cuentas</span><span class="field-help">false permite suplantar nombres; no publiques ese servidor</span></span><span class="toggle-wrap"><input id="online-mode" name="online-mode" type="checkbox" checked><span class="toggle-state">true</span></span></label>
             </div>
-            <div class="bottom-row"><span class="save-note">Guarda y reinicia Paper para aplicar cambios. Guardar o iniciar fuerza online-mode=true.</span><button class="button" type="reset" id="reset-button">Restaurar valores iniciales</button></div>
+            <div class="bottom-row"><span class="save-note">Guarda y reinicia Paper para aplicar cambios. Con false, los nombres de jugador pueden suplantarse; no publiques el servidor.</span><button class="button" type="reset" id="reset-button">Restaurar valores iniciales</button></div>
           </form>
           <p class="footnote">Para Bedrock, Geyser usa UDP 19132 por defecto. Abre ese puerto en el firewall y en el router si el servidor sera publico.</p>
         </section>
 
         <section class="plugins-view" id="plugins-view">
-          <div class="page-heading"><div><div class="eyebrow">Servidor local / Paper 26.3</div><h1>Plugins</h1><p class="heading-note">JAR presentes en plugins/ y componentes incluidos en Paper.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow">Servidor local / Paper 26.3</div><h1>Plugins</h1><p class="heading-note">JAR presentes en plugins/ y componentes incluidos en Paper.</p></div><button class="button" id="refresh-plugins" type="button" title="Volver a leer plugins/">Actualizar lista</button></div>
           <div class="plugin-list" id="plugin-list" aria-live="polite"><div class="plugin-row"><strong>Consultando plugins...</strong></div></div>
           <p class="footnote">Paper incluye spark y Chunky prepara terreno. SkinsRestorer funciona con online-mode activo. No se usa un plugin /register.</p>
         </section>
@@ -295,11 +318,17 @@
           <div class="page-heading"><div><div class="eyebrow">Servidor local / Paper 26.3</div><h1>Consola</h1><p class="heading-note">Salida y comandos de Paper en este equipo.</p></div></div>
           <div class="console-shell">
             <div class="console-toolbar"><div class="console-state" id="console-state"><span class="dot"></span><span id="console-state-label">Panel desconectado</span></div><div class="console-actions"><button class="button" id="clear-console" type="button" title="Limpiar vista">Limpiar</button></div></div>
-            <div class="console-output" id="console-output" role="log" aria-live="polite">Conecta con el panel local para ver el registro de Paper.\nNo se ejecutan comandos de Linux desde esta vista.</div>
-            <form class="console-input-row" id="console-form"><input id="console-command" type="text" autocomplete="off" maxlength="160" placeholder="list, tps, save-all..." aria-label="Comando de Paper"><button class="button primary" type="submit">Enviar</button></form>
+            <div class="console-output" id="console-output" role="log" aria-live="polite">Conecta con el panel local para ver el registro de Paper.\nEsta consola envía comandos al servidor; no ejecuta comandos de Linux.</div>
+            <form class="console-input-row" id="console-form"><input id="console-command" type="text" autocomplete="off" maxlength="512" placeholder="help, op jugador, give jugador minecraft:diamond 1..." aria-label="Comando de Paper"><button class="button primary" type="submit">Enviar</button></form>
           </div>
-          <div class="console-hints" aria-label="Comandos disponibles"><code>list</code><code>tps</code><code>save-all</code><code>say mensaje</code><code>time set day</code><code>weather clear</code><code>difficulty normal</code><code>whitelist list</code><code>chunky start</code></div>
-          <p class="footnote">Acceso limitado a comandos de Paper de esta lista. Inicio, parada y guardado se controlan desde el panel local, no se abre una shell del sistema.</p>
+          <section class="command-library" aria-labelledby="command-library-title">
+            <h2 id="command-library-title">Comandos rapidos</h2>
+            <p>Elige una plantilla para cargarla en la consola. Reemplaza los datos de ejemplo y pulsa Enviar para ejecutarla.</p>
+            <div class="command-group"><h3>Servidor y mundo</h3><div class="console-hints"><button class="command-template" type="button" data-command-template="help">help</button><button class="command-template" type="button" data-command-template="list">list</button><button class="command-template" type="button" data-command-template="seed">seed</button><button class="command-template" type="button" data-command-template="time query daytime">time query daytime</button><button class="command-template" type="button" data-command-template="time query gametime">time query gametime</button><button class="command-template" type="button" data-command-template="difficulty">difficulty</button><button class="command-template" type="button" data-command-template="save-all">save-all</button><button class="command-template" type="button" data-command-template="gamerule keepInventory true">gamerule keepInventory true</button><button class="command-template" type="button" data-command-template="gamerule doDaylightCycle false">gamerule doDaylightCycle false</button></div></div>
+            <div class="command-group"><h3>Jugadores</h3><div class="console-hints"><button class="command-template" type="button" data-command-template="whitelist list">whitelist list</button><button class="command-template" type="button" data-command-template="whitelist on">whitelist on</button><button class="command-template" type="button" data-command-template="whitelist off">whitelist off</button><button class="command-template" type="button" data-command-template="whitelist add jugador">whitelist add jugador</button><button class="command-template" type="button" data-command-template="whitelist remove jugador">whitelist remove jugador</button><button class="command-template" type="button" data-command-template="op jugador">op jugador</button><button class="command-template" type="button" data-command-template="deop jugador">deop jugador</button><button class="command-template" type="button" data-command-template="gamemode survival jugador">gamemode survival jugador</button><button class="command-template" type="button" data-command-template="gamemode creative jugador">gamemode creative jugador</button><button class="command-template" type="button" data-command-template="give jugador minecraft:torch 64">give jugador minecraft:torch 64</button><button class="command-template" type="button" data-command-template="tp jugador x y z">tp jugador x y z</button><button class="command-template" type="button" data-command-template="kick jugador motivo">kick jugador motivo</button><button class="command-template" type="button" data-command-template="ban jugador motivo">ban jugador motivo</button><button class="command-template" type="button" data-command-template="pardon jugador">pardon jugador</button></div></div>
+            <div class="command-group"><h3>Plugins</h3><div class="console-hints"><button class="command-template" type="button" data-command-template="chunky status">chunky status</button><button class="command-template" type="button" data-command-template="chunky pause">chunky pause</button></div></div>
+          </section>
+          <p class="footnote">Acepta comandos de Paper y plugins en una sola línea. No ejecuta comandos del sistema operativo. Inicio y parada segura siguen disponibles en los controles del panel.</p>
         </section>
       </div>
     </main>
@@ -317,9 +346,19 @@
       "simulation-distance": "6",
       pvp: "true",
       "white-list": "false",
+      "allow-flight": "false",
+      "allow-nether": "true",
+      "enable-command-block": "false",
+      "spawn-animals": "true",
+      "spawn-monsters": "true",
+      "spawn-npcs": "true",
+      hardcore: "false",
+      "force-gamemode": "false",
+      "enforce-whitelist": "false",
       "online-mode": "true"
     };
     const settingKeys = Object.keys(defaults);
+    const booleanKeys = ["pvp", "white-list", "allow-flight", "allow-nether", "enable-command-block", "spawn-animals", "spawn-monsters", "spawn-npcs", "hardcore", "force-gamemode", "enforce-whitelist", "online-mode"];
     let propertiesText = "";
     let toastTimer;
     let logCursor = -1;
@@ -331,18 +370,19 @@
     ].includes(location.origin);
 
     const field = (key) => document.getElementById(key);
-    const readSettings = () => ({
-      motd: field("motd").value,
-      "max-players": field("max-players").value,
-      "server-port": field("server-port").value,
-      gamemode: field("gamemode").value,
-      difficulty: field("difficulty").value,
-      "view-distance": field("view-distance").value,
-      "simulation-distance": field("simulation-distance").value,
-      pvp: String(field("pvp").checked),
-      "white-list": String(field("white-list").checked),
-      "online-mode": "true"
-    });
+    const readSettings = () => {
+      const values = {
+        motd: field("motd").value,
+        "max-players": field("max-players").value,
+        "server-port": field("server-port").value,
+        gamemode: field("gamemode").value,
+        difficulty: field("difficulty").value,
+        "view-distance": field("view-distance").value,
+        "simulation-distance": field("simulation-distance").value
+      };
+      for (const key of booleanKeys) values[key] = String(field(key).checked);
+      return values;
+    };
 
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -354,20 +394,17 @@
 
     function setSettings(values) {
       for (const key of settingKeys) {
-        if (key === "online-mode") continue;
         const control = field(key);
-        if (key === "pvp" || key === "white-list") control.checked = values[key] === "true";
+        if (booleanKeys.includes(key)) control.checked = values[key] === "true";
         else if (values[key] !== undefined) control.value = values[key];
       }
       updateToggleLabels();
-      setAuthMode(values["online-mode"] !== false && values["online-mode"] !== "false");
+      setAuthMode(field("online-mode").checked);
     }
 
     function setAuthMode(isOnline) {
       const state = String(isOnline);
       document.getElementById("auth-mode-value").textContent = `online-mode = ${state}`;
-      document.getElementById("auth-mode-lock-value").textContent = state;
-      document.getElementById("auth-mode-lock").dataset.online = state;
       document.getElementById("auth-mode-icon").textContent = isOnline ? "✓" : "!";
       document.getElementById("auth-mode-warning").textContent = isOnline
         ? "Verificacion oficial de cuentas activa."
@@ -375,9 +412,9 @@
     }
 
     function updateToggleLabels() {
-      for (const id of ["pvp", "white-list"]) {
+      for (const id of booleanKeys) {
         const control = field(id);
-        control.nextElementSibling.textContent = control.checked ? "ON" : "OFF";
+        control.nextElementSibling.textContent = String(control.checked);
       }
     }
 
@@ -385,7 +422,11 @@
       const values = { ...defaults };
       for (const line of text.split(/\r?\n/)) {
         const match = line.match(/^\s*([^#!=\s][^=]*?)\s*=\s*(.*)$/);
-        if (match && Object.hasOwn(values, match[1].trim())) values[match[1].trim()] = match[2];
+        if (match && Object.hasOwn(values, match[1].trim())) {
+          const key = match[1].trim();
+          const value = booleanKeys.includes(key) ? match[2].trim().toLowerCase() : match[2];
+          values[key] = booleanKeys.includes(key) && !["true", "false"].includes(value) ? defaults[key] : value;
+        }
       }
       return values;
     }
@@ -407,7 +448,7 @@
         }
         if (found.has(key)) continue;
         found.add(key);
-        lines.push(`${key}=${key === "online-mode" ? "true" : values[key]}`);
+        lines.push(`${key}=${values[key]}`);
       }
       for (const key of settingKeys) {
         if (!found.has(key)) lines.push(`${key}=${values[key]}`);
@@ -519,10 +560,13 @@
 
     async function loadPluginInventory() {
       const list = document.getElementById("plugin-list");
+      const refreshButton = document.getElementById("refresh-plugins");
       if (!localPanel) {
         list.textContent = "Abre el panel local para enumerar los JAR instalados.";
         return;
       }
+      refreshButton.disabled = true;
+      refreshButton.textContent = "Actualizando...";
       try {
         const { plugins } = await requestApi("/api/plugins");
         list.replaceChildren();
@@ -544,6 +588,9 @@
         if (!plugins.length) list.textContent = "No hay archivos JAR en plugins/.";
       } catch (error) {
         list.textContent = error.message;
+      } finally {
+        refreshButton.disabled = false;
+        refreshButton.textContent = "Actualizar lista";
       }
     }
 
@@ -559,6 +606,8 @@
     });
     document.getElementById("export-button").addEventListener("click", exportProperties);
     document.getElementById("save-button").addEventListener("click", saveToServer);
+    document.getElementById("refresh-plugins").addEventListener("click", loadPluginInventory);
+    field("online-mode").addEventListener("change", () => setAuthMode(field("online-mode").checked));
     document.getElementById("start-button").addEventListener("click", () => serverAction("start"));
     document.getElementById("stop-button").addEventListener("click", () => serverAction("stop"));
     document.getElementById("force-stop-button").addEventListener("click", () => {
@@ -585,7 +634,19 @@
     document.getElementById("settings-form").addEventListener("reset", () => {
       window.setTimeout(() => { setSettings({ ...defaults }); showToast("Valores iniciales restaurados."); }, 0);
     });
-    for (const id of ["pvp", "white-list"]) field(id).addEventListener("change", updateToggleLabels);
+    for (const id of booleanKeys) field(id).addEventListener("change", updateToggleLabels);
+
+    for (const button of document.querySelectorAll("[data-command-template]")) {
+      button.addEventListener("click", () => {
+        const input = field("console-command");
+        const command = button.dataset.commandTemplate;
+        input.value = command;
+        const placeholder = command.indexOf("jugador");
+        if (placeholder >= 0) input.setSelectionRange(placeholder, placeholder + "jugador".length);
+        else input.setSelectionRange(command.length, command.length);
+        input.focus();
+      });
+    }
 
     for (const button of document.querySelectorAll("[data-view]")) {
       button.addEventListener("click", () => {
@@ -598,6 +659,7 @@
           if (item === button) item.setAttribute("aria-current", "page");
           else item.removeAttribute("aria-current");
         }
+        if (view === "plugins") loadPluginInventory();
       });
     }
 

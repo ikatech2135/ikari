@@ -2,10 +2,22 @@ function setupMenu() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
   if (!toggle || !nav) return;
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("open", open);
+  };
   toggle.addEventListener("click", () => {
     const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    nav.classList.toggle("open", !expanded);
+    setOpen(!expanded);
+  });
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
   });
 }
 
@@ -16,8 +28,12 @@ function localizedText(es, en, pt) {
 
 function renderList(container, items, filterText = "") {
   if (!container) return;
-  const normalizedFilter = filterText.trim().toLowerCase();
-  const visible = items.filter((item) => `${item.name} ${item.type || ""} ${item.description}`.toLowerCase().includes(normalizedFilter));
+  const normalize = (value) => String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+  const normalizedFilter = normalize(filterText.trim());
+  const visible = items.filter((item) => normalize(`${item.name} ${item.type || ""} ${item.description}`).includes(normalizedFilter));
   container.replaceChildren();
   if (!visible.length) {
     const empty = document.createElement("div");
@@ -97,7 +113,7 @@ async function loadCatalog(path, containerId, options = {}) {
     render();
     options.search?.addEventListener("input", render);
     options.tabs?.forEach((tab) => tab.addEventListener("click", () => {
-      options.tabs.forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+      options.tabs.forEach((other) => other.setAttribute("aria-pressed", String(other === tab)));
       activeType = tab.dataset.filter;
       render();
     }));
@@ -176,7 +192,6 @@ async function loadScripts() {
   for (const button of document.querySelectorAll("[data-preview]")) button.addEventListener("click", async () => {
     profile = button.dataset.preview;
     for (const tab of document.querySelectorAll("[data-preview]")) {
-      tab.setAttribute("aria-selected", String(tab === button));
       tab.setAttribute("aria-pressed", String(tab === button));
     }
     await updatePreview();
@@ -184,7 +199,6 @@ async function loadScripts() {
   for (const button of document.querySelectorAll("[data-platform]")) button.addEventListener("click", async () => {
     extension = button.dataset.platform;
     for (const tab of document.querySelectorAll("[data-platform]")) {
-      tab.setAttribute("aria-selected", String(tab === button));
       tab.setAttribute("aria-pressed", String(tab === button));
     }
     await updatePreview();

@@ -26,6 +26,21 @@ CONFIG_DEFAULTS = {
     "simulation-distance": "6",
     "pvp": "true",
     "white-list": "false",
+    "allow-flight": "false",
+    "allow-nether": "true",
+    "enable-command-block": "false",
+    "spawn-animals": "true",
+    "spawn-monsters": "true",
+    "spawn-npcs": "true",
+    "hardcore": "false",
+    "force-gamemode": "false",
+    "enforce-whitelist": "false",
+    "online-mode": "true",
+}
+BOOLEAN_KEYS = {
+    "pvp", "white-list", "allow-flight", "allow-nether", "enable-command-block",
+    "spawn-animals", "spawn-monsters", "spawn-npcs", "hardcore", "force-gamemode",
+    "enforce-whitelist", "online-mode",
 }
 LOG_LIMIT = 800
 PLUGIN_CATALOG = {
@@ -63,12 +78,11 @@ class ServerState:
                 return False, "Paper ya esta iniciado."
             eula_text = (ROOT / "eula.txt").read_text(encoding="utf-8") if (ROOT / "eula.txt").is_file() else ""
             if not re.search(r"(?m)^eula=true\r?$", eula_text.replace("\r\n", "\n")):
-                return False, "Lee la EULA y acepta manualmente en eula.txt antes de iniciar."
+                return False, "Lee https://aka.ms/MinecraftEULA. Si estás de acuerdo, crea o edita eula.txt junto al JAR y deja esta línea exacta: eula=true"
             server_jar = find_server_jar()
             if not (ROOT / server_jar).is_file():
                 return False, f"No se encuentra {server_jar}. Configura SERVER_JAR o coloca el JAR correspondiente."
 
-            normalize_online_mode()
             self.add_log("[Panel] Iniciando Paper...")
             launcher = "start.bat" if os.name == "nt" else "./start.sh"
             command = ["cmd.exe", "/c", launcher] if os.name == "nt" else [launcher]
@@ -156,10 +170,9 @@ def get_values(text):
         key, value = line.split("=", 1)
         if key.strip() in values:
             values[key.strip()] = value.strip()
-    values["online-mode"] = "true"
-    for line in text.splitlines():
-        if line.strip().startswith("online-mode="):
-            values["online-mode"] = line.split("=", 1)[1].strip().lower() == "true"
+    for key in BOOLEAN_KEYS:
+        raw = values[key].strip().lower()
+        values[key] = raw if raw in {"true", "false"} else CONFIG_DEFAULTS[key]
     return values
 
 
@@ -234,7 +247,6 @@ def validate_values(values):
 
 def save_properties(values):
     validated = validate_values(values)
-    validated["online-mode"] = "true"
     old_lines = read_properties().splitlines()
     found = set()
     output = []
@@ -262,36 +274,12 @@ def save_properties(values):
 
 
 def validate_command(command):
-    if not isinstance(command, str) or len(command) > 160 or any(ord(char) < 32 for char in command):
+    if not isinstance(command, str) or len(command) > 512 or any(ord(char) < 32 or ord(char) == 127 for char in command):
         return None
     command = command.strip()
     if command.startswith("/"):
         command = command[1:]
-    patterns = (
-        r"(?:list|tps|save-all)",
-        r"say [^\r\n]{1,140}",
-        r"time set (?:day|night|noon|midnight)",
-        r"weather (?:clear|rain|thunder)",
-        r"difficulty (?:peaceful|easy|normal|hard)",
-        r"whitelist (?:on|off|list)",
-        r"chunky (?:start|pause|continue|cancel)",
-        r"chunky radius (?:[1-9][0-9]{0,3}|10000)",
-    )
-    return command if any(re.fullmatch(pattern, command, re.IGNORECASE) for pattern in patterns) else None
-
-
-def normalize_online_mode():
-    path = ROOT / "server.properties"
-    if not path.is_file():
-        return
-    text = path.read_text(encoding="utf-8")
-    lines = []
-    for line in text.splitlines():
-        if line.strip().startswith("online-mode="):
-            continue
-        lines.append(line)
-    lines.append("online-mode=true")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return command or None
 
 
 def find_server_jar():
@@ -395,7 +383,7 @@ class PanelHandler(BaseHTTPRequestHandler):
             elif route == "/api/command":
                 command = validate_command(payload.get("command"))
                 if command is None:
-                    raise ValueError("Comando no permitido. Usa los ejemplos disponibles en esta consola.")
+                    raise ValueError("Escribe un comando de Paper de una sola línea (máximo 512 caracteres).")
                 ok, message = STATE.command(command)
                 self.send_json(200 if ok else 409, {"ok": ok, "message": message})
             else:
