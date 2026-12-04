@@ -20,7 +20,7 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header"><div class="header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">MINECRAFT RESOURCE HUB</span></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">PROYECTOS Y HERRAMIENTAS</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navegacion principal"><a href="index.html">Inicio</a><a href="tutorial.html">Tutorial</a><a href="servidores.html">Servidores</a><a href="plugins.html">Plugins</a><a href="mods.html" aria-current="page">Mods</a><a href="nexo.html">Nexo local</a></nav>
     <nav class="language-switch" aria-label="Idioma"><a href="mods.html" lang="es" aria-current="page">ES</a><a href="en/mods.html" lang="en">EN</a><a href="pt/mods.html" lang="pt">PT</a></nav>
@@ -36,7 +36,7 @@
       <article class="module-card"><span class="module-icon">P</span><strong>Paper plugins</strong><span>Paper usa plugins Bukkit/Paper; no es una carpeta para mods Fabric o Forge.</span></article>
     </div>
     <section class="section">
-      <div class="section-head"><div><div class="eyebrow">Catalogo de ejemplo</div><h2>Compatibilidad primero</h2></div><p>El catalogo empieza vacio; se ampliara con versiones verificadas.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Catalogo</div><h2>Compatibilidad primero</h2></div><p>Revisa el loader, la versión de Minecraft y si cada mod funciona en cliente o servidor.</p></div>
       <div class="tabs" role="group" aria-label="Filtrar por loader" style="margin-bottom:12px">
         <button class="tab" type="button" data-filter="all" aria-pressed="true">Todos</button>
         <button class="tab" type="button" data-filter="fabric" aria-pressed="false">Fabric</button>
@@ -45,7 +45,7 @@
       </div>
       <input class="search" id="mod-search" type="search" placeholder="Buscar mod" aria-label="Buscar mod">
       <div class="list" id="mod-catalog" aria-live="polite"><div class="empty-state">Cargando catalogo...</div></div>
-      <noscript><div class="notice">Activa JavaScript para consultar el catálogo de mods.</div></noscript>
+      <noscript><div class="notice">Activa JavaScript para filtrar el catálogo o <a href="data/mods-catalog.json">abre los datos del catálogo (JSON)</a>.</div></noscript>
     </section>
     <section class="section">
       <div class="notice"><strong>No mezcles loaders:</strong> los mods requieren Fabric/Forge/NeoForge en cliente y servidor segun su ficha. Un plugin de Paper y un mod no son el mismo tipo de archivo.</div>
@@ -53,30 +53,6 @@
   </main>
   <footer class="site-footer"><div class="footer-inner"><a href="index.html">← Volver a Ikari</a><span>Comprueba dependencias y lado cliente/servidor antes de instalar.</span></div></footer>
   <script src="assets/site.js" defer></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const container = document.getElementById("mod-catalog");
-      try {
-        const response = await fetch("data/mods-catalog.json");
-        if (!response.ok) throw new Error("catalog request failed");
-        const mods = await response.json();
-        if (mods.length) {
-          let activeType = "all";
-          const search = document.getElementById("mod-search");
-          const render = () => renderList(container, activeType === "all" ? mods : mods.filter((mod) => mod.type === activeType), search.value);
-          render();
-          search.addEventListener("input", render);
-          for (const tab of document.querySelectorAll("[data-filter]")) tab.addEventListener("click", () => {
-            activeType = tab.dataset.filter;
-            for (const other of document.querySelectorAll("[data-filter]")) other.setAttribute("aria-pressed", String(other === tab));
-            render();
-          });
-        }
-        else container.textContent = "Todavia no hay fichas publicadas. El catalogo se organiza por loader y version de Minecraft.";
-      } catch {
-        container.textContent = "No se pudo cargar el catalogo de mods.";
-      }
-    });
-  </script>
+  <script>document.addEventListener("DOMContentLoaded", () => loadCatalog("data/mods-catalog.json", "mod-catalog", {search: document.getElementById("mod-search"), tabs: [...document.querySelectorAll("[data-filter]")]}));</script>
 </body>
 </html>

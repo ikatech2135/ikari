@@ -20,34 +20,41 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header"><div class="header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">MINECRAFT RESOURCE HUB</span></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><span class="brand-name">Ikari</span><span class="brand-caption">PROYECTOS Y HERRAMIENTAS</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navegacion principal"><a href="index.html">Inicio</a><a href="tutorial.html">Tutorial</a><a href="servidores.html">Servidores</a><a href="plugins.html">Plugins</a><a href="mods.html">Mods</a><a href="nexo.html" aria-current="page">Nexo local</a></nav>
     <nav class="language-switch" aria-label="Idioma"><a href="nexo.html" lang="es" aria-current="page">ES</a><a href="en/nexo.html" lang="en">EN</a><a href="pt/nexo.html" lang="pt">PT</a></nav>
   </div></header>
   <main class="page-wrap" id="main">
-    <div class="eyebrow">Modulo 05 / Herramienta local</div>
-    <h1>Nexo administra tu Paper desde tu propia PC.</h1>
-    <p class="lead">Descarga el panel y ejecútalo localmente junto a tu servidor. GitHub Pages solo distribuye archivos; no puede conectarse a procesos locales ni guardar configuraciones del servidor.</p>
-    <section class="section">
-      <div class="hero" style="padding:28px">
-        <div class="eyebrow">Nexo Control</div>
-        <h2 style="margin:8px 0;color:#fff">Panel local para Paper</h2>
-        <p>Configuracion, lista actualizable de plugins y consola para comandos de Paper. El backend escucha solo en 127.0.0.1.</p>
-        <div class="hero-actions"><a class="button pink" href="downloads/nexo-local.zip" download>Descargar Nexo local ↘</a><a class="button outline" href="instrucciones.html">Ver instrucciones</a></div>
+    <section class="hero">
+      <div class="eyebrow">Herramienta local · Paper</div>
+      <h1>Nexo reúne los controles de tu servidor en tu propia PC.</h1>
+      <p>Configura Paper, consulta los plugins y usa la consola desde una interfaz local. El sitio solo distribuye los archivos: el panel se ejecuta junto a tu servidor.</p>
+      <div class="hero-actions"><a class="button pink" href="downloads/nexo-local.zip" download>Descargar Nexo ↘</a><a class="button outline" href="instrucciones.html">Leer la guía completa</a></div>
+    </section>
+    <section class="section" aria-labelledby="nexo-features">
+      <div class="section-head"><div><div class="eyebrow">Qué incluye</div><h2 id="nexo-features">Lo esencial en un solo panel</h2></div><p>Nexo trabaja con una instancia de Paper en esta computadora.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><h3>Configuración</h3><span>Edita ajustes habituales de <code>server.properties</code> y guárdalos para el siguiente inicio.</span></article>
+        <article class="feature"><h3>Plugins</h3><span>Consulta los JAR instalados en la carpeta <code>plugins/</code>.</span></article>
+        <article class="feature"><h3>Consola</h3><span>Lee el registro y envía comandos de Paper desde tu equipo.</span></article>
       </div>
     </section>
-    <section class="section">
-      <div class="section-head"><div><div class="eyebrow">Puesta en marcha</div><h2>Instalacion resumida</h2></div></div>
+    <section class="section" aria-labelledby="nexo-setup">
+      <div class="section-head"><div><div class="eyebrow">Puesta en marcha</div><h2 id="nexo-setup">Instálalo en cuatro pasos</h2></div></div>
       <div class="steps">
-        <div class="step"><p>Extrae Nexo dentro de la carpeta de tu servidor Paper, junto a <code>paper.jar</code> y <code>server.properties</code>.</p></div>
-        <div class="step"><p>Linux: ejecuta <code>chmod +x panel.sh start.sh</code> y despues <code>./panel.sh</code>. Windows: ejecuta <code>panel.bat</code>.</p></div>
-        <div class="step"><p>Abre <code>http://127.0.0.1:8765</code>. No uses una IP publica ni reenvies el puerto del panel en el router.</p></div>
-        <div class="step"><p>Acepta la EULA manualmente antes de iniciar. El panel no incluye JAR de Paper, mundos, plugins ni configuracion privada.</p></div>
+        <div class="step"><p>Descarga Paper y extrae el ZIP de Nexo dentro de la carpeta de esa instancia.</p></div>
+        <div class="step"><p>Acepta la EULA manualmente y conserva tus archivos de configuración.</p></div>
+        <div class="step"><p>Inicia el panel: <code>./panel.sh</code> en Linux o <code>panel.bat</code> en Windows.</p></div>
+        <div class="step"><p>En la misma computadora, abre <code>http://127.0.0.1:8765</code>.</p></div>
       </div>
+      <p class="footnote">En Linux, si hace falta, concede permiso con <code>chmod +x panel.sh start.sh</code>. La guía incluye más detalles.</p>
     </section>
-    <section class="section"><p class="lead">El ZIP distribuye codigo local de Nexo. No incluye Paper, mundos, plugins, `server.properties`, EULA aceptada ni datos de jugadores. La descarga debe extraerse dentro de la carpeta de la instancia elegida.</p></section>
-    <section class="section"><div class="notice"><strong>Seguridad:</strong> con <code>online-mode=false</code>, los nombres de jugador pueden suplantarse; úsalo solo en entornos privados y nunca publiques ese servidor. Para publicar, usa <code>true</code>. No compartas la carpeta del servidor completa; el ZIP solo contiene codigo del panel y launchers.</div></section>
+    <section class="section" aria-labelledby="nexo-boundaries">
+      <div class="section-head"><div><div class="eyebrow">Antes de usarlo</div><h2 id="nexo-boundaries">Requisitos y seguridad</h2></div></div>
+      <div class="notice"><strong>Mantén el panel en local.</strong> Nexo escucha solo en la computadora donde se ejecuta. No reenvíes el puerto 8765 al router ni compartas el panel en Internet.</div>
+      <p class="lead" style="margin-top:14px">El ZIP contiene el código del panel y launchers de ejemplo; no incluye Paper, plugins, mundos, <code>server.properties</code>, EULA aceptada ni datos de jugadores. Mantén <code>online-mode=true</code> en servidores públicos: desactivarlo permite suplantar nombres.</p>
+    </section>
   </main>
   <footer class="site-footer"><div class="footer-inner"><a href="index.html">← Volver a Ikari</a><span>Backend local requerido; Pages no es el panel servidor.</span></div></footer>
   <script src="assets/site.js" defer></script>

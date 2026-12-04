@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-04
+
+- Añadida una tarjeta y página plantilla Beta para presentar otro proyecto en español, inglés y portugués.
+- Mejorados los mensajes de error y el reintento para catálogos que no cargan; las páginas de mods usan ahora el cargador compartido.
+- Reforzada la descarga de plugins con hashes SHA-512/SHA-256 publicados, validación del tamaño y del contenido JAR, y reemplazo desde archivos temporales.
+- Ampliadas las instrucciones de RAM y documentados los requisitos del descargador.
+- Rediseñada la portada como una biblioteca de proyectos y recursos; Ikari ya no se presenta como una página dedicada solo a Minecraft.
+- Actualizadas las etiquetas de marca, la imagen social y las páginas Beta para reflejar el enfoque general de proyectos.
+
 ## 2026-12-02
 
 - Añadidos perfiles de memoria de 2 GB y 8 GB.

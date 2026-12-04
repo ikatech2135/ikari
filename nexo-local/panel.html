@@ -140,7 +140,10 @@
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 11px; }
     h2 { margin: 0; font-size: 15px; font-weight: 700; }
     .section-hint { color: var(--muted); font-size: 11px; }
-    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border: 1px solid var(--line); border-radius: 7px; padding: 2px 20px; background: var(--surface); }
+    .setting-groups { display: grid; gap: 14px; }
+    .settings-group { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 9px; padding: 7px 18px 3px; background: var(--surface); }
+    .settings-group legend { padding: 0 7px; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
     .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .9fr); align-items: center; gap: 12px; min-height: 66px; border-bottom: 1px solid #eeeaf1; }
     .field:nth-last-child(-n+2) { border-bottom: 0; }
     .field-label { font-size: 12px; font-weight: 620; }
@@ -224,7 +227,8 @@
       .button { min-height: 40px; padding: 0 9px; font-size: 11px; }
       .content { padding-top: 24px; }
       .page-heading { align-items: flex-start; flex-direction: column; }
-      .settings-grid { grid-template-columns: 1fr; padding: 2px 14px; }
+      .settings-group { padding: 7px 14px 3px; }
+      .settings-grid { grid-template-columns: 1fr; }
       .field { min-height: 64px; grid-template-columns: minmax(0, 1fr) minmax(120px, .85fr); }
       .field:nth-last-child(-n+2) { border-bottom: 1px solid #eeeaf1; }
       .field:last-child { border-bottom: 0; }
@@ -280,28 +284,43 @@
               <div class="info-panel"><div><div class="eyebrow">Autenticacion Java</div><strong id="auth-mode-value">online-mode = true</strong><span id="auth-mode-warning" class="field-help">Verificacion oficial de cuentas activa.</span></div><div class="info-mark" id="auth-mode-icon" aria-hidden="true">✓</div></div>
           </div>
 
-          <div class="section-head"><h2>General</h2><span class="section-hint">Los cambios se aplican al exportar y reiniciar Paper.</span></div>
+          <div class="section-head"><h2>Ajustes de la instancia</h2><span class="section-hint">Guarda los cambios y reinicia Paper para aplicarlos.</span></div>
           <form id="settings-form">
-            <div class="settings-grid">
-              <label class="field"><span><span class="field-label">Nombre del servidor</span><span class="field-help">Texto visible en la lista multijugador</span></span><input id="motd" name="motd" type="text" maxlength="59" value="Servidor Paper de Minecraft" required></label>
-              <label class="field"><span><span class="field-label">Jugadores maximos</span><span class="field-help">Limite de conexiones simultaneas</span></span><input id="max-players" name="max-players" type="number" min="1" max="1000" value="20" required></label>
-              <label class="field"><span><span class="field-label">Puerto Java</span><span class="field-help">TCP, por defecto 25565</span></span><input id="server-port" name="server-port" type="number" min="1" max="65535" value="25565" required></label>
-              <label class="field"><span><span class="field-label">Modo de juego</span><span class="field-help">Modo predeterminado para jugadores</span></span><select id="gamemode" name="gamemode"><option value="survival">Supervivencia</option><option value="creative">Creativo</option><option value="adventure">Aventura</option><option value="spectator">Espectador</option></select></label>
-              <label class="field"><span><span class="field-label">Dificultad</span><span class="field-help">Nivel de desafio del mundo</span></span><select id="difficulty" name="difficulty"><option value="peaceful">Pacifica</option><option value="easy">Facil</option><option value="normal" selected>Normal</option><option value="hard">Dificil</option></select></label>
-              <label class="field"><span><span class="field-label">Distancia de vista</span><span class="field-help">Chunks enviados al cliente (2-32)</span></span><input id="view-distance" name="view-distance" type="number" min="2" max="32" value="8" required></label>
-              <label class="field"><span><span class="field-label">Distancia de simulacion</span><span class="field-help">Chunks con entidades y ticks activos</span></span><input id="simulation-distance" name="simulation-distance" type="number" min="2" max="32" value="6" required></label>
-              <label class="field"><span><span class="field-label">PvP</span><span class="field-help">Permitir combate entre jugadores</span></span><span class="toggle-wrap"><input id="pvp" name="pvp" type="checkbox" checked><span class="toggle-state">ON</span></span></label>
-              <label class="field"><span><span class="field-label">Lista blanca</span><span class="field-help">Solo entran jugadores autorizados</span></span><span class="toggle-wrap"><input id="white-list" name="white-list" type="checkbox"><span class="toggle-state">OFF</span></span></label>
-              <label class="field"><span><span class="field-label">Permitir vuelo</span><span class="field-help">Evita expulsiones al usar ciertos plugins de vuelo</span></span><span class="toggle-wrap"><input id="allow-flight" name="allow-flight" type="checkbox"><span class="toggle-state">false</span></span></label>
-              <label class="field"><span><span class="field-label">Permitir Nether</span><span class="field-help">Activa el acceso a la dimension Nether</span></span><span class="toggle-wrap"><input id="allow-nether" name="allow-nether" type="checkbox" checked><span class="toggle-state">true</span></span></label>
-              <label class="field"><span><span class="field-label">Bloques de comandos</span><span class="field-help">Activalos solo si confias en quienes pueden usarlos</span></span><span class="toggle-wrap"><input id="enable-command-block" name="enable-command-block" type="checkbox"><span class="toggle-state">false</span></span></label>
-              <label class="field"><span><span class="field-label">Generar animales</span><span class="field-help">Permite aparecer animales</span></span><span class="toggle-wrap"><input id="spawn-animals" name="spawn-animals" type="checkbox" checked><span class="toggle-state">true</span></span></label>
-              <label class="field"><span><span class="field-label">Generar monstruos</span><span class="field-help">Permite aparecer monstruos</span></span><span class="toggle-wrap"><input id="spawn-monsters" name="spawn-monsters" type="checkbox" checked><span class="toggle-state">true</span></span></label>
-              <label class="field"><span><span class="field-label">Generar aldeanos</span><span class="field-help">Permite aparecer NPC y aldeanos</span></span><span class="toggle-wrap"><input id="spawn-npcs" name="spawn-npcs" type="checkbox" checked><span class="toggle-state">true</span></span></label>
-              <label class="field"><span><span class="field-label">Modo extremo</span><span class="field-help">Activa hardcore; requiere reiniciar</span></span><span class="toggle-wrap"><input id="hardcore" name="hardcore" type="checkbox"><span class="toggle-state">false</span></span></label>
-              <label class="field"><span><span class="field-label">Forzar modo de juego</span><span class="field-help">Aplica el modo predeterminado al entrar</span></span><span class="toggle-wrap"><input id="force-gamemode" name="force-gamemode" type="checkbox"><span class="toggle-state">false</span></span></label>
-              <label class="field"><span><span class="field-label">Forzar lista blanca</span><span class="field-help">Expulsa a jugadores que no esten autorizados</span></span><span class="toggle-wrap"><input id="enforce-whitelist" name="enforce-whitelist" type="checkbox"><span class="toggle-state">false</span></span></label>
-              <label class="field"><span><span class="field-label">Verificacion de cuentas</span><span class="field-help">false permite suplantar nombres; no publiques ese servidor</span></span><span class="toggle-wrap"><input id="online-mode" name="online-mode" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+            <div class="setting-groups">
+              <fieldset class="settings-group">
+                <legend>Servidor</legend>
+                <div class="settings-grid">
+                  <label class="field"><span><span class="field-label">Nombre del servidor</span><span class="field-help">Texto visible en la lista multijugador</span></span><input id="motd" name="motd" type="text" maxlength="59" value="Servidor Paper de Minecraft" required></label>
+                  <label class="field"><span><span class="field-label">Jugadores maximos</span><span class="field-help">Limite de conexiones simultaneas</span></span><input id="max-players" name="max-players" type="number" min="1" max="1000" value="20" required></label>
+                  <label class="field"><span><span class="field-label">Puerto Java</span><span class="field-help">TCP, por defecto 25565</span></span><input id="server-port" name="server-port" type="number" min="1" max="65535" value="25565" required></label>
+                </div>
+              </fieldset>
+              <fieldset class="settings-group">
+                <legend>Juego y mundo</legend>
+                <div class="settings-grid">
+                  <label class="field"><span><span class="field-label">Modo de juego</span><span class="field-help">Modo predeterminado para jugadores</span></span><select id="gamemode" name="gamemode"><option value="survival">Supervivencia</option><option value="creative">Creativo</option><option value="adventure">Aventura</option><option value="spectator">Espectador</option></select></label>
+                  <label class="field"><span><span class="field-label">Dificultad</span><span class="field-help">Nivel de desafio del mundo</span></span><select id="difficulty" name="difficulty"><option value="peaceful">Pacifica</option><option value="easy">Facil</option><option value="normal" selected>Normal</option><option value="hard">Dificil</option></select></label>
+                  <label class="field"><span><span class="field-label">Distancia de vista</span><span class="field-help">Chunks enviados al cliente (2-32)</span></span><input id="view-distance" name="view-distance" type="number" min="2" max="32" value="8" required></label>
+                  <label class="field"><span><span class="field-label">Distancia de simulacion</span><span class="field-help">Chunks con entidades y ticks activos</span></span><input id="simulation-distance" name="simulation-distance" type="number" min="2" max="32" value="6" required></label>
+                  <label class="field"><span><span class="field-label">PvP</span><span class="field-help">Permitir combate entre jugadores</span></span><span class="toggle-wrap"><input id="pvp" name="pvp" type="checkbox" checked><span class="toggle-state">ON</span></span></label>
+                  <label class="field"><span><span class="field-label">Lista blanca</span><span class="field-help">Solo entran jugadores autorizados</span></span><span class="toggle-wrap"><input id="white-list" name="white-list" type="checkbox"><span class="toggle-state">OFF</span></span></label>
+                  <label class="field"><span><span class="field-label">Permitir vuelo</span><span class="field-help">Evita expulsiones al usar ciertos plugins de vuelo</span></span><span class="toggle-wrap"><input id="allow-flight" name="allow-flight" type="checkbox"><span class="toggle-state">false</span></span></label>
+                  <label class="field"><span><span class="field-label">Permitir Nether</span><span class="field-help">Activa el acceso a la dimension Nether</span></span><span class="toggle-wrap"><input id="allow-nether" name="allow-nether" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+                  <label class="field"><span><span class="field-label">Generar animales</span><span class="field-help">Permite aparecer animales</span></span><span class="toggle-wrap"><input id="spawn-animals" name="spawn-animals" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+                  <label class="field"><span><span class="field-label">Generar monstruos</span><span class="field-help">Permite aparecer monstruos</span></span><span class="toggle-wrap"><input id="spawn-monsters" name="spawn-monsters" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+                  <label class="field"><span><span class="field-label">Generar aldeanos</span><span class="field-help">Permite aparecer NPC y aldeanos</span></span><span class="toggle-wrap"><input id="spawn-npcs" name="spawn-npcs" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+                  <label class="field"><span><span class="field-label">Modo extremo</span><span class="field-help">Activa hardcore; requiere reiniciar</span></span><span class="toggle-wrap"><input id="hardcore" name="hardcore" type="checkbox"><span class="toggle-state">false</span></span></label>
+                  <label class="field"><span><span class="field-label">Forzar modo de juego</span><span class="field-help">Aplica el modo predeterminado al entrar</span></span><span class="toggle-wrap"><input id="force-gamemode" name="force-gamemode" type="checkbox"><span class="toggle-state">false</span></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="settings-group">
+                <legend>Acceso y seguridad</legend>
+                <div class="settings-grid">
+                  <label class="field"><span><span class="field-label">Bloques de comandos</span><span class="field-help">Activalos solo si confias en quienes pueden usarlos</span></span><span class="toggle-wrap"><input id="enable-command-block" name="enable-command-block" type="checkbox"><span class="toggle-state">false</span></span></label>
+                  <label class="field"><span><span class="field-label">Forzar lista blanca</span><span class="field-help">Expulsa a jugadores que no esten autorizados</span></span><span class="toggle-wrap"><input id="enforce-whitelist" name="enforce-whitelist" type="checkbox"><span class="toggle-state">false</span></span></label>
+                  <label class="field"><span><span class="field-label">Verificacion de cuentas</span><span class="field-help">false permite suplantar nombres; no publiques ese servidor</span></span><span class="toggle-wrap"><input id="online-mode" name="online-mode" type="checkbox" checked><span class="toggle-state">true</span></span></label>
+                </div>
+              </fieldset>
             </div>
             <div class="bottom-row"><span class="save-note">Guarda y reinicia Paper para aplicar cambios. Con false, los nombres de jugador pueden suplantarse; no publiques el servidor.</span><button class="button" type="reset" id="reset-button">Restaurar valores iniciales</button></div>
           </form>

@@ -21,6 +21,102 @@ function setupMenu() {
   });
 }
 
+function setupLanguagePrompt() {
+  const languageNav = document.querySelector(".language-switch");
+  if (!languageNav || document.querySelector(".language-prompt")) return;
+
+  const language = document.documentElement.lang.slice(0, 2);
+  const current = language === "en" ? "en" : language === "pt" ? "pt" : "es";
+  const copy = {
+    es: { title: "¿En qué idioma quieres ver Ikari?", hint: "Puedes cambiarlo más tarde desde el encabezado.", continue: "Seguir en español", trigger: "Idioma" },
+    en: { title: "Which language would you like to use?", hint: "You can change it later from the header.", continue: "Continue in English", trigger: "Language" },
+    pt: { title: "Em qual idioma você quer ver a Ikari?", hint: "Você pode mudar depois pelo cabeçalho.", continue: "Continuar em português", trigger: "Idioma" }
+  }[current];
+  const names = { es: "Español", en: "English", pt: "Português" };
+  const pageName = location.pathname.split("/").pop();
+  const isHomePage = !pageName || pageName === "index.html";
+  const suffix = `${location.search}${location.hash}`;
+  const pathFor = (target) => {
+    if (location.protocol === "file:") {
+      const fileName = location.pathname.split("/").pop() || "index.html";
+      const currentDirectory = location.pathname.slice(0, location.pathname.lastIndexOf("/"));
+      const siteDirectory = current === "es" ? currentDirectory : currentDirectory.slice(0, currentDirectory.lastIndexOf("/"));
+      const targetDirectory = target === "es" ? siteDirectory : `${siteDirectory}/${target}`;
+      return `${targetDirectory}/${fileName}${suffix}`;
+    }
+
+    const rootPath = location.pathname.replace(/^\/(en|pt)(?=\/)/, "") || "/";
+    const targetPath = target === "es" ? rootPath : `/${target}${rootPath === "/" ? "/" : rootPath}`;
+    return `${targetPath}${suffix}`;
+  };
+  const saveLanguage = (value) => {
+    try { localStorage.setItem("ikari-language", value); } catch {}
+  };
+
+  const trigger = document.createElement("button");
+  trigger.className = "language-trigger";
+  trigger.type = "button";
+  trigger.textContent = `${current.toUpperCase()}⌄`;
+  trigger.setAttribute("aria-label", `${copy.trigger}: ${names[current]}`);
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-controls", "language-prompt-dialog");
+  trigger.setAttribute("aria-expanded", "false");
+  languageNav.before(trigger);
+  languageNav.classList.add("language-switch-enhanced");
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "language-prompt";
+  dialog.id = "language-prompt-dialog";
+  dialog.setAttribute("aria-labelledby", "language-prompt-title");
+  const heading = document.createElement("h2");
+  heading.id = "language-prompt-title";
+  heading.textContent = copy.title;
+  const hint = document.createElement("p");
+  hint.textContent = copy.hint;
+  const options = document.createElement("div");
+  options.className = "language-options";
+  for (const target of ["es", "en", "pt"]) {
+    const link = document.createElement("a");
+    link.className = `language-option${target === current ? " is-current" : ""}`;
+    link.href = pathFor(target);
+    link.lang = target;
+    const name = document.createElement("span");
+    const code = document.createElement("small");
+    name.textContent = names[target];
+    code.textContent = target.toUpperCase();
+    link.append(name, code);
+    link.addEventListener("click", () => saveLanguage(target));
+    options.append(link);
+  }
+  const close = document.createElement("button");
+  close.className = "language-continue";
+  close.type = "button";
+  close.textContent = copy.continue;
+  close.addEventListener("click", () => {
+    saveLanguage(current);
+    dialog.close();
+  });
+  dialog.append(heading, hint, options, close);
+  document.body.append(dialog);
+
+  trigger.addEventListener("click", () => {
+    dialog.showModal();
+    trigger.setAttribute("aria-expanded", "true");
+  });
+  dialog.addEventListener("close", () => {
+    trigger.setAttribute("aria-expanded", "false");
+    try {
+      if (!localStorage.getItem("ikari-language")) saveLanguage(current);
+    } catch {}
+  });
+  try {
+    if (isHomePage && !localStorage.getItem("ikari-language")) {
+      dialog.showModal();
+      trigger.setAttribute("aria-expanded", "true");
+    }
+  } catch {}
+}
+
 function localizedText(es, en, pt) {
   const language = document.documentElement.lang.slice(0, 2);
   return language === "en" ? en : language === "pt" ? pt : es;
@@ -105,6 +201,7 @@ async function loadCatalog(path, containerId, options = {}) {
     const response = await fetch(path);
     if (!response.ok) throw new Error("catalog request failed");
     const items = await response.json();
+    if (!Array.isArray(items)) throw new Error("catalog format invalid");
     let activeType = "all";
     const render = () => {
       const byType = activeType === "all" ? items : items.filter((item) => item.type === activeType);
@@ -119,7 +216,35 @@ async function loadCatalog(path, containerId, options = {}) {
     }));
     return items;
   } catch {
-    container.textContent = localizedText("No se pudo cargar el catalogo.", "Could not load the catalog.", "Não foi possível carregar o catálogo.");
+    const failure = document.createElement("div");
+    failure.className = "notice";
+    failure.textContent = localizedText(
+      location.protocol === "file:"
+        ? "Abre el sitio desde GitHub Pages o un servidor local; los catálogos no cargan desde file://."
+        : "No se pudo cargar el catálogo. Revisa tu conexión e inténtalo de nuevo.",
+      location.protocol === "file:"
+        ? "Open the site through GitHub Pages or a local web server; catalogs cannot load from file://."
+        : "The catalog could not load. Check your connection and try again.",
+      location.protocol === "file:"
+        ? "Abra o site pelo GitHub Pages ou por um servidor local; os catálogos não carregam por file://."
+        : "Não foi possível carregar o catálogo. Confira sua conexão e tente novamente."
+    );
+    const dataLink = document.createElement("a");
+    dataLink.href = path;
+    dataLink.textContent = localizedText("Abrir los datos del catálogo (JSON)", "Open the catalog data (JSON)", "Abrir os dados do catálogo (JSON)");
+    dataLink.style.display = "inline-block";
+    dataLink.style.marginTop = "8px";
+    failure.append(document.createElement("br"), dataLink);
+    if (location.protocol !== "file:") {
+      const retry = document.createElement("button");
+      retry.className = "button outline";
+      retry.type = "button";
+      retry.style.marginTop = "10px";
+      retry.textContent = localizedText("Intentar de nuevo", "Try again", "Tentar novamente");
+      retry.addEventListener("click", () => loadCatalog(path, containerId, options));
+      failure.append(document.createElement("br"), retry);
+    }
+    container.replaceChildren(failure);
     return [];
   }
 }
@@ -131,6 +256,7 @@ async function loadMemoryProfiles() {
     const response = await fetch(holder.dataset.source || "data/memory-profiles.json");
     if (!response.ok) throw new Error("profile request failed");
     const profiles = await response.json();
+    if (!Array.isArray(profiles)) throw new Error("profiles format invalid");
     for (const profile of profiles) {
       const card = document.createElement("article");
       card.className = "profile";
@@ -207,5 +333,6 @@ async function loadScripts() {
 }
 
 setupMenu();
+setupLanguagePrompt();
 loadMemoryProfiles();
 loadScripts();
