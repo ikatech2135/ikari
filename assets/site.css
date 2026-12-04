@@ -143,6 +143,7 @@ pre { overflow: auto; margin: 0; padding: 15px; font: 11px/1.7 var(--mono); }
 .step { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 11px; align-items: start; }
 .step::before { display: grid; width: 27px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet); content: counter(steps); counter-increment: steps; font: 11px var(--mono); }
 .step p { margin: 3px 0 0; color: #514d59; font-size: 12px; }
+.step pre { grid-column: 2; width: 100%; box-sizing: border-box; margin-top: 8px; border-radius: 6px; background: #17151d; color: #f4f1f7; }
 .site-footer { border-top: 1px solid var(--line); background: white; }
 .adblock-notice { position: fixed; z-index: 20; right: 18px; bottom: 18px; display: flex; width: min(560px, calc(100vw - 36px)); align-items: center; gap: 14px; border: 1px solid #d9cff5; border-radius: 14px; padding: 15px 16px; background: #fff; box-shadow: 0 12px 38px rgba(29,21,43,.2); }
 .adblock-notice p { flex: 1; margin: 0; color: var(--ink); font-size: 12px; line-height: 1.55; }
