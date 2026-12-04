@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 SERVER_JAR="${SERVER_JAR:-paper.jar}"
-SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+SCRIPT_DIR="$(cd -- "$(dirname "$0")" && pwd)"
 if [[ -f "$SCRIPT_DIR/$SERVER_JAR" ]]; then
   cd "$SCRIPT_DIR"
 elif [[ -f "$SCRIPT_DIR/../$SERVER_JAR" ]]; then

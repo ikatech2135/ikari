@@ -2,6 +2,9 @@
 
 ## 2026-12-04
 
+- Unificada la identidad visual en morado y negro en la web, el panel y las imágenes de marca.
+- Corregidos los launchers de macOS/Windows y ampliada la guía de compatibilidad de Nexo.
+
 - Renovada la portada con una ilustración original, textos más cercanos y tarjetas con más personalidad.
 - Corregida la navegación del selector de idioma para respetar la ruta base de GitHub Pages.
 - Añadida una tarjeta y página plantilla Beta para presentar otro proyecto en español, inglés y portugués.

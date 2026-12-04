@@ -13,12 +13,12 @@
       --ink: #19161f;
       --muted: #77717f;
       --line: #e1dee7;
-      --green: #7654d8;
-      --green-bright: #ed64a7;
-      --green-wash: #f7e9f0;
+      --green: #6548c7;
+      --green-bright: #a995f2;
+      --green-wash: #eeeaff;
       --blue: #7654d8;
       --blue-wash: #eee9fc;
-      --orange: #e94791;
+      --orange: #7654d8;
       --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
     }
@@ -28,7 +28,7 @@
       margin: 0;
       min-width: 320px;
       background-color: var(--paper);
-      background-image: linear-gradient(rgba(35, 83, 59, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(35, 83, 59, .035) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(78, 59, 134, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(78, 59, 134, .035) 1px, transparent 1px);
       background-size: 24px 24px;
       color: var(--ink);
       font: 14px/1.45 var(--sans);
@@ -79,7 +79,7 @@
       cursor: pointer;
     }
     .nav button:hover { background: #2b2532; color: white; }
-    .nav button[aria-current="page"] { background: #33283f; color: #f27eb4; }
+    .nav button[aria-current="page"] { background: #33283f; color: #c9bcff; }
     .nav-icon { width: 18px; color: inherit; text-align: center; font: 13px var(--mono); }
     .sidebar-note { margin-top: auto; border-top: 1px solid #3b3544; padding: 15px 8px 0; color: #beb8c5; font-size: 11px; }
     .sidebar-note strong { display: block; margin-bottom: 4px; color: #f5f7f4; font-weight: 600; }
@@ -129,10 +129,10 @@
     .status-panel, .info-panel { border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
     .status-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 112px; padding: 20px; }
     .status-title { display: flex; align-items: center; gap: 11px; }
-    .status-icon { display: grid; width: 40px; aspect-ratio: 1; place-items: center; border-radius: 7px; background: #f8e6ef; color: #a72b69; font: 18px var(--mono); }
+    .status-icon { display: grid; width: 40px; aspect-ratio: 1; place-items: center; border-radius: 7px; background: #eeeaff; color: #5135aa; font: 18px var(--mono); }
     .status-title strong { display: block; font-size: 14px; }
     .status-title span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
-    .status-tag { border: 1px solid #e8c9dd; border-radius: 4px; padding: 5px 8px; color: #884072; background: #fff7fb; font: 10px var(--mono); text-transform: uppercase; }
+    .status-tag { border: 1px solid #d5c9f3; border-radius: 4px; padding: 5px 8px; color: #513b83; background: #f7f4ff; font: 10px var(--mono); text-transform: uppercase; }
     .info-panel { display: flex; align-items: center; justify-content: space-between; padding: 18px; }
     .info-panel strong { display: block; margin-top: 5px; font: 13px var(--mono); }
     .info-mark { color: var(--blue); font: 22px var(--mono); }
@@ -183,7 +183,7 @@
     .console-shell { overflow: hidden; border: 1px solid #332d3d; border-radius: 6px; background: #111015; color: #e6e1eb; }
     .console-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #332d3d; padding: 11px 13px; }
     .console-state { display: flex; align-items: center; gap: 8px; color: #c4bdcc; font: 11px var(--mono); }
-    .console-state .dot { background: #e94791; }
+    .console-state .dot { background: #8e76da; }
     .console-state[data-running="true"] .dot { background: #9a7af0; }
     .console-actions { display: flex; gap: 7px; }
     .console-actions .button { min-height: 31px; border-color: #4a4155; background: #211d28; color: #eeeaf3; }
@@ -199,7 +199,7 @@
     .console-hints { display: flex; flex-wrap: wrap; gap: 6px; }
     .command-template { min-height: 34px; border: 1px solid #e1dee7; border-radius: 4px; padding: 5px 8px; background: #f8f7fa; color: #4c3a7a; font: 10px var(--mono); cursor: pointer; }
     .command-template:hover { border-color: var(--blue); background: var(--blue-wash); }
-    .command-template:focus-visible { outline: 3px solid #f098be; outline-offset: 2px; }
+    .command-template:focus-visible { outline: 3px solid #aa98f2; outline-offset: 2px; }
     #file-input { display: none; }
 
     @media (max-width: 820px) {

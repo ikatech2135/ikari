@@ -7,7 +7,7 @@ if not exist eula.txt (
   echo Read https://aka.ms/MinecraftEULA. If you agree, create eula.txt beside the JAR with this exact line: eula=true
   exit /b 1
 )
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$text=(Get-Content -Raw 'eula.txt') -replace \"`r\",\"\"; if(($text -split \"`n\") -notcontains 'eula=true'){exit 1}"
+findstr /x /c:"eula=true" eula.txt >nul
 if errorlevel 1 (
   echo Read https://aka.ms/MinecraftEULA. If you agree, edit eula.txt beside the JAR and leave this exact line: eula=true
   exit /b 1

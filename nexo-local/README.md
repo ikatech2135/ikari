@@ -8,8 +8,8 @@ Este paquete contiene solo el codigo del panel y launchers de ejemplo. No incluy
 2. Extrae estos archivos del paquete directamente en esa carpeta, junto al JAR.
 3. Conserva tu `server.properties`. Si aún no tienes `eula.txt`, ejecuta una vez `java -jar paper.jar --nogui` para que Paper lo genere y se detenga.
 4. Lee https://aka.ms/MinecraftEULA. Solo si estás de acuerdo, edita `eula.txt` y deja exactamente `eula=true` en una línea. Guarda el archivo junto al JAR.
-5. Linux: `chmod +x panel.sh start.sh` y ejecuta `./panel.sh`.
-6. Windows: ejecuta `panel.bat`.
+5. Windows 10/11: ejecuta `panel.bat`. Linux o macOS: usa Bash con `chmod +x panel.sh start.sh` y ejecuta `./panel.sh`.
+6. Requiere Python 3.7 o posterior y Java compatible con Paper en `PATH`.
 7. Abre `http://127.0.0.1:8765` en la misma computadora.
 
 El backend usa solo Python estandar y escucha en loopback. Mantiene `/api/config`, consola y plugins unicamente en la PC local. No reenvies el puerto 8765 a Internet.

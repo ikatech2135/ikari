@@ -36,7 +36,7 @@ Paper usa un JAR de PaperMC. Fabric puede generar `fabric-server-launch.jar`. Fo
 
 El Java requerido depende de la version de Minecraft y del loader. Verifica sus fuentes oficiales antes de iniciar.
 
-El descargador de plugins valida SHA-512/SHA-256 con los metadatos de Modrinth y GeyserMC y comprueba que el archivo tenga descriptor de plugin antes de reemplazar una descarga existente. Linux/macOS requiere `curl`, `python3` y `sha512sum` o `shasum`; Windows requiere PowerShell 5 o posterior. Los archivos y versiones están fijados en `scripts/download-plugins.sh` y `scripts/download-plugins.ps1`.
+El descargador de plugins valida SHA-512/SHA-256 con los metadatos de Modrinth y GeyserMC y comprueba que el archivo tenga descriptor de plugin antes de reemplazar una descarga existente. Linux/macOS requiere `curl`, `python3` y `sha512sum`/`sha256sum` o `shasum`; Windows requiere Windows PowerShell 5.1 o posterior. Los archivos y versiones están fijados en `scripts/download-plugins.sh` y `scripts/download-plugins.ps1`.
 
 ## Añadir un proyecto
 
