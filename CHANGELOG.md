@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Añadidas una presentación panorámica con navegación y un modo de grabación por capítulos para los tutoriales.
+
 - Añadido el Instagram @ikatech.libertad.uy a los enlaces de la comunidad.
 
 - Unificada la identidad visual en morado y negro en la web, el panel y las imágenes de marca.
