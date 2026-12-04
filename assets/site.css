@@ -144,6 +144,10 @@ pre { overflow: auto; margin: 0; padding: 15px; font: 11px/1.7 var(--mono); }
 .step::before { display: grid; width: 27px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet); content: counter(steps); counter-increment: steps; font: 11px var(--mono); }
 .step p { margin: 3px 0 0; color: #514d59; font-size: 12px; }
 .site-footer { border-top: 1px solid var(--line); background: white; }
+.adblock-notice { position: fixed; z-index: 20; right: 18px; bottom: 18px; display: flex; width: min(560px, calc(100vw - 36px)); align-items: center; gap: 14px; border: 1px solid #d9cff5; border-radius: 14px; padding: 15px 16px; background: #fff; box-shadow: 0 12px 38px rgba(29,21,43,.2); }
+.adblock-notice p { flex: 1; margin: 0; color: var(--ink); font-size: 12px; line-height: 1.55; }
+.adblock-notice button { flex: 0 0 auto; min-height: 38px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; background: #fff; color: var(--ink); font: 11px var(--sans); cursor: pointer; }
+.adblock-notice button:hover { border-color: var(--violet); background: var(--violet-soft); }
 .footer-inner { display: flex; max-width: 1160px; justify-content: space-between; gap: 15px; margin: auto; padding: 19px 24px; color: var(--muted); font-size: 10px; }
 .footer-inner a { color: var(--violet); text-decoration: none; }
 :target { scroll-margin-top: 88px; }
@@ -183,6 +187,8 @@ pre { overflow: auto; margin: 0; padding: 15px; font: 11px/1.7 var(--mono); }
   .creator-support { grid-template-columns: auto minmax(0,1fr); }
   .support-links { grid-column: 1 / -1; justify-content: flex-start; }
   .footer-inner { flex-direction: column; padding-inline: 16px; }
+  .adblock-notice { right: 10px; bottom: 10px; width: calc(100vw - 20px); align-items: flex-start; gap: 9px; padding: 13px; }
+  .adblock-notice button { min-height: 34px; padding-inline: 9px; }
 }
 @media (max-width: 650px) {
   .page-wrap { padding-bottom: 64px; }

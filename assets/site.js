@@ -120,6 +120,69 @@ function localizedText(es, en, pt) {
   return language === "en" ? en : language === "pt" ? pt : es;
 }
 
+function setupAdBlockNotice() {
+  // A local-only bait element checks whether common ad-blocking rules hide it.
+  // No network requests, cookies, or personal information are used.
+  const bait = document.createElement("div");
+  bait.className = "adsbox ad-placement";
+  bait.setAttribute("aria-hidden", "true");
+  Object.assign(bait.style, { position: "absolute", left: "-10000px", width: "10px", height: "10px" });
+  document.body.append(bait);
+  requestAnimationFrame(() => {
+    const blocked = bait.offsetHeight === 0 || getComputedStyle(bait).display === "none";
+    bait.remove();
+    if (!blocked) return;
+    try { if (sessionStorage.getItem("ikari-adblock-notice-dismissed") === "1") return; } catch {}
+
+    const language = document.documentElement.lang.slice(0, 2);
+    const copy = language === "en"
+      ? { message: "💜 IkariTech is a free project. If you use an ad blocker, consider allowing ads on this page. Advertising helps maintain the services and build new tools. Thanks for supporting the project!", close: "Dismiss" }
+      : language === "pt"
+        ? { message: "💜 IkariTech é um projeto gratuito. Se você usa um bloqueador de anúncios, considere permitir anúncios nesta página. A publicidade ajuda a manter os serviços e criar novas ferramentas. Obrigado por apoiar o projeto!", close: "Fechar" }
+        : { message: "💜 IkariTech es un proyecto gratuito. Si utilizas un bloqueador de anuncios, considera permitir la publicidad en esta página. La publicidad ayuda a mantener los servicios y desarrollar nuevas herramientas. ¡Gracias por apoyar el proyecto!", close: "Cerrar" };
+
+    const notice = document.createElement("aside");
+    notice.className = "adblock-notice";
+    notice.setAttribute("aria-label", language === "en" ? "Support IkariTech" : language === "pt" ? "Apoie a IkariTech" : "Apoya a IkariTech");
+    const text = document.createElement("p");
+    text.textContent = copy.message;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = copy.close;
+    close.addEventListener("click", () => {
+      notice.remove();
+      try { sessionStorage.setItem("ikari-adblock-notice-dismissed", "1"); } catch {}
+    });
+    notice.append(text, close);
+    document.body.append(notice);
+  });
+}
+
+function setupTutorialShortcut() {
+  let lastOAt = 0;
+  const tutorialLink = document.querySelector('.site-nav a[href*="tutorial.html"], .hero-actions a[href*="tutorial.html"]');
+  const tutorialUrl = new URL(tutorialLink?.getAttribute("href") || "tutorial.html", document.baseURI);
+  const startGuidedTutorial = () => {
+    const start = document.querySelector("[data-recording-start]");
+    if (start && !start.hidden) start.click();
+    else {
+      tutorialUrl.searchParams.set("guided", "1");
+      location.href = tutorialUrl.href;
+    }
+  };
+
+  window.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
+    const key = event.key?.toLowerCase();
+    if (event.code === "KeyO" || key === "o") { lastOAt = Date.now(); return; }
+    if ((event.code === "KeyP" || key === "p") && !event.repeat && lastOAt > 0 && Date.now() - lastOAt <= 2500) {
+      event.preventDefault();
+      lastOAt = 0;
+      startGuidedTutorial();
+    }
+  }, true);
+}
+
 function renderList(container, items, filterText = "") {
   if (!container) return;
   const normalize = (value) => String(value ?? "")
@@ -332,5 +395,7 @@ async function loadScripts() {
 
 setupMenu();
 setupLanguagePrompt();
+setupAdBlockNotice();
+setupTutorialShortcut();
 loadMemoryProfiles();
 loadScripts();

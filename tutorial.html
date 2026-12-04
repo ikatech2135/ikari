@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="assets/site.css">
   <meta name="description" content="Guía paso a paso para preparar Java, EULA, JAR, memoria y plugins en un servidor Minecraft.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://ikari.github.io/tutorial.html">
+  <link rel="canonical" href="https://ikatech2135.github.io/ikari/tutorial.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Guía de servidor Minecraft | Ikari">
   <meta property="og:description" content="Del primer JAR al arranque seguro con Java y Paper.">
-  <meta property="og:image" content="https://ikari.github.io/assets/og-cover.svg">
+  <meta property="og:image" content="https://ikatech2135.github.io/ikari/assets/og-cover.svg">
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,10 +26,10 @@
     <nav class="language-switch" aria-label="Idioma"><a href="tutorial.html" lang="es" aria-current="page">ES</a><a href="en/tutorial.html" lang="en">EN</a><a href="pt/tutorial.html" lang="pt">PT</a></nav>
   </div></header>
   <main class="page-wrap" id="main">
-    <div class="eyebrow">Modulo 00 / Guia para video</div>
+    <div class="eyebrow">Módulo 00 / Tutorial paso a paso</div>
     <h1>Del sitio al primer arranque.</h1>
     <p class="lead">Guía paso a paso para localizar cada archivo, preparar Java y arrancar Paper en Windows, Linux o macOS.</p>
-<div class="recording-actions"><button class="button primary" type="button" data-recording-start hidden>Grabar este tutorial</button><a class="button outline" href="presentacion.html?lang=es">Abrir presentación ↗</a><span class="recording-shortcut">Avanza con <kbd>←</kbd> <kbd>→</kbd> · pantalla completa <kbd>F</kbd> · ocultar controles <kbd>H</kbd></span></div>
+<div class="recording-actions"><button class="button primary" type="button" data-recording-start hidden>Iniciar tutorial paso a paso</button><span class="recording-shortcut">Atajo <kbd>O</kbd> + <kbd>P</kbd> para abrir · avanza con <kbd>←</kbd> <kbd>→</kbd> · pantalla completa <kbd>F</kbd> · ocultar controles <kbd>H</kbd></span></div>
     <section class="section folder-map" aria-labelledby="mapa-archivos">
       <div class="section-head"><div><div class="eyebrow">Mapa de archivos</div><h2 id="mapa-archivos">Dónde va cada cosa</h2></div><p>Ejemplo con Paper. Si el JAR tiene otro nombre, conserva ese nombre y configúralo en el script.</p></div>
       <div class="code-box"><div class="code-head"><span>Carpeta del servidor</span><span>Ejemplo: servidor/</span></div><pre><code>servidor/
@@ -57,9 +57,6 @@
       </div>
     </section>
     <section class="section"><div class="notice"><strong>Sistemas:</strong> usa <code>.bat</code> en Windows 10/11 y <code>.sh</code> con Bash en Linux o macOS. Ambos requieren Java compatible disponible en <code>PATH</code>. La versión exacta de Java depende del lanzamiento de Minecraft y del loader; confirma sus requisitos oficiales.</div></section>
-    <section class="section">
-      <div class="notice"><strong>Para grabar:</strong> usa una carpeta de demostracion limpia. No muestres IP publica, nombres/UUID de jugadores, tokens, mundos reales ni contrasenas de RCON.</div>
-    </section>
     <section class="section">
       <div class="section-head"><div><div class="eyebrow">Opcional / Panel local</div><h2>Usa Nexo para administrar Paper</h2></div><p>Elige <code>online-mode=true</code> o <code>false</code>; con false los nombres pueden suplantarse, así que no publiques ese servidor. La lista de plugins se puede actualizar y la consola acepta comandos de Paper y plugins en una línea.</p></div>
       <div class="notice"><strong>Nexo local:</strong> extrae el paquete junto al <code>paper.jar</code>, acepta la EULA manualmente y ejecuta <code>panel.bat</code> en Windows o <code>./panel.sh</code> en Linux/macOS, usando Bash. Después abre <code>http://127.0.0.1:8765</code>. Mantén el panel fuera de Internet y no reenvíes el puerto 8765.</div>

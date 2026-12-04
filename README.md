@@ -8,6 +8,12 @@ Portal estatico modular para compartir guias y archivos de la comunidad Ikari.
 2. En **Settings > Pages**, publica desde `main` y `/ (root)`.
 3. La entrada es `index.html`; los modulos son `tutorial.html`, `servidores.html`, `plugins.html`, `mods.html` y `nexo.html`.
 
+Este repositorio se llama `ikari`, así que la URL predeterminada de GitHub Pages es `https://ikatech2135.github.io/ikari/`. Los enlaces canónicos, el sitemap y Open Graph usan esa dirección. Si se configura un dominio personalizado en Pages, actualiza esas referencias y `robots.txt`.
+
+## Comprobaciones automáticas
+
+GitHub Actions ejecuta las comprobaciones de enlaces internos, JSON, sintaxis Python, JavaScript y scripts Bash. En Windows también analiza los archivos PowerShell y ejecuta los scripts de inicio `.bat` con un JAR ficticio y un comando Java de prueba que no inicia ningún servidor. Puedes ejecutar localmente `python scripts/check_site.py`, `node --check assets/site.js` y `bash -n scripts/start-4gb.sh`.
+
 No publiques mundos, perfiles de jugadores, logs, backups, RCON, secretos de management server ni el `server.properties` de una instancia real. El archivo `config/server.properties.example` es un ejemplo limpio.
 
 ## Perfiles de memoria

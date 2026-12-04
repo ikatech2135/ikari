@@ -4,10 +4,10 @@
   if (!start || !main) return;
   const language = document.documentElement.lang.slice(0, 2);
   const text = language === "en"
-    ? { title: "Recording mode", close: "Exit", previous: "Previous", next: "Next", full: "Fullscreen", chapter: "Chapter", tip: "← → navigate · F fullscreen · Esc exit" }
+    ? { title: "Step-by-step tutorial", close: "Exit", previous: "Previous", next: "Next", full: "Fullscreen", chapter: "Step", tip: "← → navigate · F fullscreen · Esc exit" }
     : language === "pt"
-      ? { title: "Modo de gravação", close: "Sair", previous: "Anterior", next: "Próximo", full: "Tela cheia", chapter: "Etapa", tip: "← → avançar · F tela cheia · H ocultar controles · Esc sair" }
-      : { title: "Modo de grabación", close: "Salir", previous: "Anterior", next: "Siguiente", full: "Pantalla completa", chapter: "Paso", tip: "← → avanzar · F pantalla completa · H ocultar controles · Esc salir" };
+      ? { title: "Tutorial passo a passo", close: "Sair", previous: "Anterior", next: "Próximo", full: "Tela cheia", chapter: "Etapa", tip: "← → avançar · F tela cheia · H ocultar controles · Esc sair" }
+      : { title: "Tutorial paso a paso", close: "Salir", previous: "Anterior", next: "Siguiente", full: "Pantalla completa", chapter: "Paso", tip: "← → avanzar · F pantalla completa · Esc salir" };
   const chapters = [];
   const intro = [...main.children].filter((node) => node.matches(".eyebrow, h1, p.lead"));
   if (intro.length) chapters.push(intro);
@@ -75,4 +75,5 @@
     if (event.key.toLowerCase() === "f") overlay.querySelector("[data-recording-fullscreen]").click();
     if (event.key.toLowerCase() === "h") overlay.classList.toggle("clean-ui");
   });
+  if (new URLSearchParams(location.search).get("guided") === "1") open();
 })();

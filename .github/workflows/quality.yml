@@ -1,0 +1,65 @@
+name: Site quality checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Links, data, JavaScript and Bash
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check internal links, JSON and Python syntax
+        run: python scripts/check_site.py
+      - name: Check JavaScript syntax
+        run: find . -type d \( -name .git -o -name node_modules \) -prune -o -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Check shell script syntax
+        run: find . -type d \( -name .git -o -name node_modules \) -prune -o -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+
+  windows-scripts:
+    name: Windows script syntax
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell scripts
+        shell: powershell
+        run: |
+          $files = Get-ChildItem -Path . -Recurse -Filter *.ps1
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { throw ("{0}: {1}" -f $file.FullName, ($errors -join '; ')) }
+          }
+          if ($files.Count -eq 0) { throw 'No PowerShell scripts found.' }
+      - name: Smoke-check Windows startup scripts with a harmless Java stub
+        shell: powershell
+        run: |
+          $tempRoot = Join-Path $env:RUNNER_TEMP 'ikari-bat-check'
+          $stubDir = Join-Path $tempRoot 'stub'
+          $scriptDir = Join-Path $tempRoot 'scripts'
+          New-Item -ItemType Directory -Force -Path $stubDir, $scriptDir | Out-Null
+          Set-Content -Path (Join-Path $stubDir 'java.cmd') -Value '@exit /b 0' -Encoding ascii
+          Set-Content -Path (Join-Path $scriptDir 'eula.txt') -Value 'eula=true' -Encoding ascii
+          Set-Content -Path (Join-Path $scriptDir 'paper.jar') -Value 'test placeholder' -Encoding ascii
+          Copy-Item 'scripts/start-*.bat' $scriptDir
+          $env:PATH = "$stubDir;$env:PATH"
+          $env:SERVER_JAR = 'paper.jar'
+          $env:JAVA_OPTS = ''
+          $files = Get-ChildItem -Path $scriptDir -Filter 'start-*.bat'
+          foreach ($file in $files) {
+            & $file.FullName
+            if ($LASTEXITCODE -ne 0) { throw "$($file.Name) returned $LASTEXITCODE" }
+          }
+          if ($files.Count -eq 0) { throw 'No Windows startup scripts found.' }

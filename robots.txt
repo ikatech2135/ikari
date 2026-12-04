@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ikari.github.io/sitemap.xml
+Sitemap: https://ikatech2135.github.io/ikari/sitemap.xml

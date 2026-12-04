@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- Reemplazada la presentación por un recorrido paso a paso para preparar un servidor. El atajo O + P abre el tutorial.
 - Añadidas una presentación panorámica con navegación y un modo de grabación por capítulos para los tutoriales.
 
 - Añadido el Instagram @ikatech.libertad.uy a los enlaces de la comunidad.
