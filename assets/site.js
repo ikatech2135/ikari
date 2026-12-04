@@ -36,18 +36,16 @@ function setupLanguagePrompt() {
   const pageName = location.pathname.split("/").pop();
   const isHomePage = !pageName || pageName === "index.html";
   const suffix = `${location.search}${location.hash}`;
+  const languagePaths = new Map(
+    Array.from(languageNav.querySelectorAll("a[lang]"), (link) => [link.lang.slice(0, 2), link.getAttribute("href")])
+  );
   const pathFor = (target) => {
-    if (location.protocol === "file:") {
-      const fileName = location.pathname.split("/").pop() || "index.html";
-      const currentDirectory = location.pathname.slice(0, location.pathname.lastIndexOf("/"));
-      const siteDirectory = current === "es" ? currentDirectory : currentDirectory.slice(0, currentDirectory.lastIndexOf("/"));
-      const targetDirectory = target === "es" ? siteDirectory : `${siteDirectory}/${target}`;
-      return `${targetDirectory}/${fileName}${suffix}`;
-    }
-
-    const rootPath = location.pathname.replace(/^\/(en|pt)(?=\/)/, "") || "/";
-    const targetPath = target === "es" ? rootPath : `/${target}${rootPath === "/" ? "/" : rootPath}`;
-    return `${targetPath}${suffix}`;
+    const relativePath = languagePaths.get(target);
+    if (!relativePath) return location.href;
+    const targetUrl = new URL(relativePath, location.href);
+    if (location.search) targetUrl.search = location.search;
+    if (location.hash) targetUrl.hash = location.hash;
+    return targetUrl.href;
   };
   const saveLanguage = (value) => {
     try { localStorage.setItem("ikari-language", value); } catch {}

@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- Corregida la navegación del selector de idioma para respetar la ruta base de GitHub Pages.
 - Añadida una tarjeta y página plantilla Beta para presentar otro proyecto en español, inglés y portugués.
 - Mejorados los mensajes de error y el reintento para catálogos que no cargan; las páginas de mods usan ahora el cargador compartido.
 - Reforzada la descarga de plugins con hashes SHA-512/SHA-256 publicados, validación del tamaño y del contenido JAR, y reemplazo desde archivos temporales.
