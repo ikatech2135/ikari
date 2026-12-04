@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- Renovada la portada con una ilustración original, textos más cercanos y tarjetas con más personalidad.
 - Corregida la navegación del selector de idioma para respetar la ruta base de GitHub Pages.
 - Añadida una tarjeta y página plantilla Beta para presentar otro proyecto en español, inglés y portugués.
 - Mejorados los mensajes de error y el reintento para catálogos que no cargan; las páginas de mods usan ahora el cargador compartido.

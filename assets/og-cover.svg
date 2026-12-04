@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#15131b"/><circle cx="1030" cy="90" r="250" fill="#7654d8" opacity=".25"/><circle cx="1030" cy="90" r="170" fill="#e94791" opacity=".16"/><text x="90" y="285" fill="#fff" font-family="Georgia,serif" font-size="92">Ikari</text><text x="92" y="365" fill="#d7d3de" font-family="sans-serif" font-size="42">Projects &amp; Tools</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20192b"/><stop offset="1" stop-color="#322848"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f07da9"/><stop offset="1" stop-color="#7058c9"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1030" cy="110" r="230" fill="#7654d8" opacity=".2"/>
+  <circle cx="1030" cy="110" r="160" fill="#e94791" opacity=".13"/>
+  <circle cx="1040" cy="280" r="210" fill="none" stroke="#f2b7d0" stroke-opacity=".12" stroke-width="2"/>
+  <rect x="92" y="150" width="84" height="84" rx="25" fill="url(#tile)"/>
+  <text x="134" y="208" fill="#fff" font-family="monospace" font-size="39" font-weight="700" text-anchor="middle">I</text>
+  <text x="92" y="350" fill="#fff" font-family="Georgia,serif" font-size="105">Ikari</text>
+  <text x="98" y="420" fill="#f2b7d0" font-family="sans-serif" font-size="23" letter-spacing="4">PROYECTOS · GUÍAS · IDEAS</text>
+  <text x="98" y="485" fill="#d8d2e2" font-family="sans-serif" font-size="27">Un rincón para crear, probar y compartir.</text>
+  <g transform="translate(830 345)" opacity=".94">
+    <path d="m0 62 106-61 106 61-106 62Z" fill="#ffe0a9"/>
+    <path d="M0 62v112l106 62V124Z" fill="#e87393"/>
+    <path d="M212 62v112l-106 62V124Z" fill="#a85b9c"/>
+  </g>
+</svg>
