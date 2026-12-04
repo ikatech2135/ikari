@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Añadido el Instagram @ikatech.libertad.uy a los enlaces de la comunidad.
+
 - Unificada la identidad visual en morado y negro en la web, el panel y las imágenes de marca.
 - Corregidos los launchers de macOS/Windows y ampliada la guía de compatibilidad de Nexo.
 
