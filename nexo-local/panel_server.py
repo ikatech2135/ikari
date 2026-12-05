@@ -15,7 +15,8 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
-PORT = 8765
+PORT = int(os.environ.get("NEXO_PANEL_PORT", "8765"))
+PORT_ATTEMPTS = 20
 CONFIG_DEFAULTS = {
     "motd": "Servidor Paper de Minecraft",
     "max-players": "20",
@@ -395,15 +396,32 @@ class PanelHandler(BaseHTTPRequestHandler):
 
 
 def main():
+    global PORT
     os.chdir(ROOT)
     servers = []
 
-    ipv4_server = ThreadingHTTPServer((HOST, PORT), PanelHandler)
-    ipv4_server.daemon_threads = True
-    servers.append(ipv4_server)
-
     class IPv6Server(ThreadingHTTPServer):
         address_family = socket.AF_INET6
+
+    ipv4_server = None
+    last_error = None
+    for candidate_port in range(PORT, min(PORT + PORT_ATTEMPTS, 65536)):
+        try:
+            ipv4_server = ThreadingHTTPServer((HOST, candidate_port), PanelHandler)
+            PORT = candidate_port
+            break
+        except OSError as error:
+            last_error = error
+
+    if ipv4_server is None:
+        print(f"No se pudo iniciar el panel: los puertos desde {PORT} están ocupados o no disponibles.")
+        print("Cierra otra instancia del panel o define NEXO_PANEL_PORT con un puerto libre.")
+        if last_error:
+            print(f"Detalle: {last_error}")
+        return 1
+
+    ipv4_server.daemon_threads = True
+    servers.append(ipv4_server)
 
     try:
         ipv6_server = IPv6Server(("::1", PORT), PanelHandler)
@@ -415,8 +433,8 @@ def main():
     for server in servers:
         threading.Thread(target=server.serve_forever, daemon=True).start()
 
-    print("Panel local: http://localhost:8765")
-    print("Tambien: http://127.0.0.1:8765 y http://[::1]:8765")
+    print(f"Panel local: http://localhost:{PORT}")
+    print(f"Tambien: http://127.0.0.1:{PORT} y http://[::1]:{PORT}")
     print("Solo accesible desde esta maquina; Ctrl+C para cerrar el panel.")
     try:
         while True:
@@ -426,7 +444,8 @@ def main():
     finally:
         for server in servers:
             server.server_close()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

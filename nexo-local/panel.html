@@ -382,11 +382,7 @@
     let toastTimer;
     let logCursor = -1;
     let fetchingLogs = false;
-    const localPanel = [
-      "http://127.0.0.1:8765",
-      "http://localhost:8765",
-      "http://[::1]:8765"
-    ].includes(location.origin);
+    const localPanel = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
 
     const field = (key) => document.getElementById(key);
     const readSettings = () => {
