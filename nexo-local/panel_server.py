@@ -398,6 +398,7 @@ class PanelHandler(BaseHTTPRequestHandler):
 def main():
     global PORT
     os.chdir(ROOT)
+    requested_port = PORT
     servers = []
 
     class IPv6Server(ThreadingHTTPServer):
@@ -419,6 +420,9 @@ def main():
         if last_error:
             print(f"Detalle: {last_error}")
         return 1
+
+    if PORT != requested_port:
+        print(f"No se usó el puerto {requested_port}; en cambio, se utilizó el puerto {PORT}.")
 
     ipv4_server.daemon_threads = True
     servers.append(ipv4_server)
